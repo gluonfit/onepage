@@ -1072,14 +1072,14 @@
       <div class="container footer-inner">
         <div>
           <strong class="font-brand footer-brand-title">
-            <span class="text-green">GLUON</span>FIT<span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
+            GLUONFIT<span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
           </strong>
           <p class="card-text" style="font-size: 0.84rem; margin-top: 4px;" data-i18n="footer_slogan">
             Ecossistema de arte, tecnologia e intangíveis: criação, gestão e licenciamento de obras e marcas com impacto social.
           </p>
         </div>
         <div class="font-mono" style="font-size: 0.76rem; color: var(--ink-soft);" data-i18n="footer_rights">
-          © <span id="ano-atual">2026</span> GLUONFIT - PERFORMANCE &amp; TECNOLOGIA • Movimento LASTRO • Lucas Lanz Salari
+          © GLUONFIT - PERFORMANCE &amp; TECNOLOGIA • CNPJ: 65.159.698/0001-38
         </div>
       </div>
     </footer>
@@ -1155,11 +1155,6 @@
         document.fonts.ready.then(fitHeroBrandTitle);
       }
 
-      const yearEl = document.getElementById('ano-atual');
-      if (yearEl) {
-        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
-      }
-
       const TRANSLATIONS = {
         en: {
           htmlLang: 'en',
@@ -1202,7 +1197,7 @@
           ch3_title: 'NETWORKS & LINKEDIN HUB',
           ch3_text: 'Quick access hub to digital channels, publications and institutional destinations, including LinkedIn and connected platforms.',
           footer_slogan: 'Ecosystem of art, technology and intangibles: creation, management and licensing of works and brands with social impact.',
-          footer_rights: '© 2026 GLUONFIT - PERFORMANCE & TECHNOLOGY • BALLAST Movement • Lucas Lanz Salari'
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECHNOLOGY • CNPJ: 65.159.698/0001-38'
         },
         es: {
           htmlLang: 'es',
@@ -1245,7 +1240,7 @@
           ch3_title: 'HUB DE REDES & LINKEDIN',
           ch3_text: 'Centro de acceso rápido a canales digitales, publicaciones y destinos institucionales, incluyendo LinkedIn y plataformas conectadas.',
           footer_slogan: 'Ecosistema de arte, tecnología e intangibles: creación, gestión y licenciamiento de obras e marcas con impacto social.',
-          footer_rights: '© 2026 GLUONFIT - PERFORMANCE & TECNOLOGÍA • Movimiento LASTRE • Lucas Lanz Salari'
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGÍA • CNPJ: 65.159.698/0001-38'
         }
       };
 
@@ -1326,11 +1321,6 @@
         langButtons.forEach((btn) => {
           btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === activeLang);
         });
-
-        const anoEl = document.getElementById('ano-atual');
-        if (anoEl) {
-          anoEl.textContent = String(Math.max(2026, new Date().getFullYear()));
-        }
 
         fitHeroBrandTitle();
       }
