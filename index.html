@@ -760,6 +760,102 @@
       white-space: normal;
     }
 
+    /* BOTÃO FLUTUANTE VOLTAR AO TOPO & ANIMAÇÃO DE FOGUETE */
+    .back-to-top-btn {
+      position: fixed;
+      right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
+      bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 192, 115, 0.5);
+      background: rgba(9, 12, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 950;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.94);
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition), background-color var(--transition), box-shadow var(--transition), visibility 0.26s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      touch-action: manipulation;
+    }
+
+    .back-to-top-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .back-to-top-btn:hover,
+    .back-to-top-btn:focus-visible {
+      border-color: var(--gluon-green-bright);
+      background: rgba(16, 26, 20, 0.98);
+      color: var(--gluon-green);
+      box-shadow: 0 0 24px var(--gluon-green-glow);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .back-to-top-btn.is-launching {
+      opacity: 0.25;
+      transform: translateY(-6px) scale(0.92);
+    }
+
+    .rocket-btn-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .rocket-flight-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 995;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .rocket-flight-layer.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .rocket-runner {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 92px;
+      transform: translate3d(-200px, -200px, 0);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 18px rgba(73, 192, 115, 0.55));
+    }
+
+    .rocket-trail-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .rocket-flame-core {
+      transform-origin: 29px 62px;
+      animation: rocketFlamePulse 0.14s infinite alternate ease-in-out;
+    }
+
+    @keyframes rocketFlamePulse {
+      0% { transform: scaleY(0.86) scaleX(0.95); opacity: 0.85; }
+      100% { transform: scaleY(1.18) scaleX(1.08); opacity: 1; }
+    }
+
     /* BREAKPOINTS INTERNACIONAIS (TABLETS, FOLDABLES, SMARTPHONES) */
     @media (max-width: 1024px) {
       .grid-4 {
@@ -848,6 +944,11 @@
       .grid-4 {
         grid-template-columns: 1fr;
       }
+
+      .back-to-top-btn {
+        width: 44px;
+        height: 44px;
+      }
     }
 
     /* Telas ultracompactas (ex: iPhone SE / Galaxy Fold fechado 280px–360px) */
@@ -868,6 +969,10 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+
+      .rocket-flight-layer {
+        display: none !important;
       }
     }
   </style>
@@ -998,7 +1103,7 @@
               <span class="card-tag" data-i18n="p2_tag">PILAR 02 • ENGENHARIA, PATENTES &amp; ESCALA</span>
               <h3 class="card-title"><span class="brand-lockup">GLUONFIT<span class="dash-straight">-</span><span data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span></span></h3>
               <p class="card-text" data-i18n="p2_text">
-                Ecossistema de arte, tecnologia e intangíveis: criação, gestão e licenciamento de obras e marcas com impacto social.
+                Ecossistema de arte, tecnologia e intangíveis: criação, gestão e licenciamento.
               </p>
             </article>
           </div>
@@ -1128,6 +1233,52 @@
     </footer>
   </div>
 
+  <!-- Botão Voltar ao Topo + Camada de Animação de Foguete -->
+  <button
+    type="button"
+    id="back-to-top-btn"
+    class="back-to-top-btn"
+    aria-label="Voltar ao topo com lançamento de foguete"
+    title="Voltar ao topo"
+  >
+    <svg class="rocket-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.5C15.4 5.6 16.8 9.8 16.8 14.5L14.3 16.8H9.7L7.2 14.5C7.2 9.8 8.6 5.6 12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+      <circle cx="12" cy="10.2" r="2.1" stroke="#49C073" stroke-width="1.7" />
+      <path d="M7.4 11.4L4.2 14.2L6.8 15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M16.6 11.4L19.8 14.2L17.2 15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M10.2 17.5L12 21.5L13.8 17.5" stroke="#49C073" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div id="rocket-flight-layer" class="rocket-flight-layer" aria-hidden="true">
+    <div id="rocket-runner" class="rocket-runner">
+      <svg class="rocket-trail-svg" viewBox="0 0 58 92" fill="none">
+        <!-- Rastro luminoso de subida -->
+        <line x1="29" y1="68" x2="29" y2="96" stroke="#49C073" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.7" />
+        <line x1="21" y1="72" x2="18" y2="92" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+        <line x1="37" y1="72" x2="40" y2="92" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+
+        <!-- Chama do propulsor -->
+        <g class="rocket-flame-core">
+          <path d="M23 59L29 82L35 59C32.5 62.5 25.5 62.5 23 59Z" fill="#49C073" />
+          <path d="M26 59L29 73L32 59Z" fill="#FFFFFF" />
+        </g>
+
+        <!-- Aletas laterais -->
+        <path d="M18 42L9 53L18 55Z" fill="#0b100d" stroke="#49C073" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M40 42L49 53L40 55Z" fill="#0b100d" stroke="#49C073" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Corpo principal do foguete -->
+        <path d="M29 8C37.5 16.5 40.5 29.5 40.5 48.5L35.5 58.5H22.5L17.5 48.5C17.5 29.5 20.5 16.5 29 8Z" fill="#090c0a" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+        <path d="M29 8C32.8 11.8 34.8 16.2 35.8 21H22.2C23.2 16.2 25.2 11.8 29 8Z" fill="#49C073" />
+
+        <!-- Janela / núcleo -->
+        <circle cx="29" cy="33" r="5.5" fill="#020202" stroke="#49C073" stroke-width="2" />
+        <circle cx="27.5" cy="31.5" r="1.5" fill="#FFFFFF" />
+      </svg>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1220,7 +1371,7 @@
           p1_tag: 'PILLAR 01 • AUTHORSHIP & NARRATIVE',
           p1_text: 'Lucas Lanz Salari is a journalist, has a background in technology, and is an entrepreneur, writer, plastic artist and political and social activist. Working at the intersection between technology and the humanities, his work seeks to integrate technological practice, critical reflection and civic action with philosophical, sociological and artistic perspectives.',
           p2_tag: 'PILLAR 02 • ENGINEERING, PATENTS & SCALE',
-          p2_text: 'Ecosystem of art, technology and intangibles: creation, management and licensing of works and brands with social impact.',
+          p2_text: 'Ecosystem of art, technology and intangibles: creation, management and licensing.',
           g_tag: 'FUNDAMENTAL COHESION',
           g_text: 'In particle physics, the gluon is the boson responsible for holding quarks together, ensuring physical matter exists with solidity. In Lucas Lanz Salari’s creation, it fuses raw mineral matter (plaster, concrete, copper, earth) and traces of the digital era (circuit boards, processors and reclaimed hardware).',
           f_tag: 'ENGINEERING FIT',
@@ -1241,7 +1392,9 @@
           ch3_title: 'NETWORKS & LINKEDIN HUB',
           ch3_text: 'Quick access hub to digital channels, publications and institutional destinations, including LinkedIn and connected platforms.',
           footer_slogan: 'Ecosystem of art, technology and intangibles',
-          footer_rights: '© GLUONFIT - PERFORMANCE & TECHNOLOGY • CNPJ: 65.159.698/0001-38'
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECHNOLOGY • CNPJ: 65.159.698/0001-38',
+          back_top_aria: 'Back to top with rocket launch',
+          back_top_title: 'Back to top'
         },
         es: {
           htmlLang: 'es',
@@ -1264,13 +1417,13 @@
           p1_tag: 'PILAR 01 • AUTORÍA & NARRATIVA',
           p1_text: 'Lucas Lanz Salari es periodista, tiene formación en el área de la tecnología, es emprendedor, escritor, artista plástico y activista político y social. Trabajando en la intersección entre tecnología y humanidades, su trabajo busca integrar la práctica tecnológica, la reflexión crítica y la acción cívica con perspectivas filosóficas, sociológicas y artísticas.',
           p2_tag: 'PILAR 02 • INGENIERÍA, PATENTES & ESCALA',
-          p2_text: 'Ecosistema de arte, tecnología e intangibles: creación, gestión y licenciamiento de obras y marcas con impacto social.',
+          p2_text: 'Ecosistema de arte, tecnología e intangibles: creación, gestión y licenciamiento.',
           g_tag: 'COHESIÓN FUNDAMENTAL',
-          g_text: 'En física de partículas, el gluón es el bosón responsable de mantener unidos a los quarks, garantizando que la materia física exista con solidez. En la creación de Lucas Lanz Salari, funde materia mineral bruta (yeso, concreto, cobre, tierra) y vestígios de la era digital (placas de circuito, procesadores y hardware recuperado).',
+          g_text: 'En física de partículas, el gluón es el bosón responsable de mantener unidos a los quarks, garantizando que la materia física exista con solidez. En la creación de Lucas Lanz Salari, funde materia mineral bruta (yeso, concreto, cobre, tierra) y vestigios de la era digital (placas de circuito, procesadores y hardware recuperado).',
           f_tag: 'ENCAJE DE INGENIERÍA',
           f_text: 'En ingeniería mecánica y de sistemas, fit significa ajuste exacto, tolerancia cero al desperdicio e integración inteligente entre piezas — aplicado tanto a esculturas exclusivas como a moldes, compuestos mineral-electrónicos y herramientas para artistas y creadores.',
           perf_tag: 'EJECUCIÓN HUMANA REAL',
-          perf_text: 'Rechazamos la performance vacía de los clics y simulaciones generadas por algoritmos en milisegundos. Aquí, performance significa ejecución física incontestável: horas reales de taller, calor del cautín, oxidación natural de los metales y garantía documental sin interferencia de IA.',
+          perf_text: 'Rechazamos la performance vacía de los clics y simulaciones generadas por algoritmos en milisegundos. Aquí, performance significa ejecución física incontestable: horas reales de taller, calor del cautín, oxidación natural de los metales y garantía documental sin interferencia de IA.',
           tech_tag: 'OFICIO TANGIBLE (TECHNE)',
           tech_title: 'TECNOLOGÍA',
           tech_text: 'Rescatamos el sentido original de la palabra griega techne: el arte de construir con dominio técnico. Sacamos la tecnología de la nube abstracta hacia el mundo físico, desarrollando y registrando compuestos sostenibles, sistemas cinéticos analógicos, patentes y licenciamiento.',
@@ -1285,7 +1438,9 @@
           ch3_title: 'HUB DE REDES & LINKEDIN',
           ch3_text: 'Centro de acceso rápido a canales digitales, publicaciones y destinos institucionales, incluyendo LinkedIn y plataformas conectadas.',
           footer_slogan: 'Ecosistema de arte, tecnología e intangibles',
-          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGÍA • CNPJ: 65.159.698/0001-38'
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGÍA • CNPJ: 65.159.698/0001-38',
+          back_top_aria: 'Volver arriba con lanzamiento de cohete',
+          back_top_title: 'Volver arriba'
         }
       };
 
@@ -1301,6 +1456,9 @@
       const twDescEl = document.querySelector('meta[name="twitter:description"]');
       const ORIGINAL_TW_DESC = twDescEl ? twDescEl.getAttribute('content') : '';
       const structuredDataEl = document.getElementById('structured-data');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      const ORIGINAL_BACK_TOP_ARIA = backToTopBtn ? backToTopBtn.getAttribute('aria-label') : '';
+      const ORIGINAL_BACK_TOP_TITLE = backToTopBtn ? backToTopBtn.getAttribute('title') : '';
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
@@ -1372,6 +1530,21 @@
           }
         });
 
+        if (backToTopBtn) {
+          backToTopBtn.setAttribute(
+            'aria-label',
+            activeLang === 'pt'
+              ? ORIGINAL_BACK_TOP_ARIA
+              : (TRANSLATIONS[activeLang].back_top_aria || ORIGINAL_BACK_TOP_ARIA)
+          );
+          backToTopBtn.setAttribute(
+            'title',
+            activeLang === 'pt'
+              ? ORIGINAL_BACK_TOP_TITLE
+              : (TRANSLATIONS[activeLang].back_top_title || ORIGINAL_BACK_TOP_TITLE)
+          );
+        }
+
         document.documentElement.lang = nextHtmlLang;
 
         const nextTitle = activeLang === 'pt'
@@ -1423,10 +1596,93 @@
       const browserBase = detectarIdiomaNavegador().split('-')[0];
       aplicarIdioma(TRANSLATIONS[browserBase] ? browserBase : 'pt', false);
 
+      /* BOTÃO VOLTAR AO TOPO COM ANIMAÇÃO DE FOGUETE */
+      const rocketFlightLayer = document.getElementById('rocket-flight-layer');
+      const rocketRunner = document.getElementById('rocket-runner');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isRocketLaunching = false;
+
+      function updateBackToTopVisibility() {
+        if (!backToTopBtn) return;
+        const shouldShow = window.scrollY > 320;
+        backToTopBtn.classList.toggle('is-visible', shouldShow);
+      }
+
+      window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+      updateBackToTopVisibility();
+
+      function launchRocketToTop() {
+        if (isRocketLaunching) return;
+
+        const startScrollY = window.scrollY || window.pageYOffset || 0;
+        if (startScrollY <= 4) {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          return;
+        }
+
+        if (prefersReducedMotion || !rocketFlightLayer || !rocketRunner || !backToTopBtn) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          return;
+        }
+
+        isRocketLaunching = true;
+        backToTopBtn.classList.add('is-launching');
+        rocketFlightLayer.classList.add('is-active');
+
+        const rect = backToTopBtn.getBoundingClientRect();
+        const rocketWidth = 58;
+        const rocketHeight = 92;
+        const startX = rect.left + rect.width / 2 - rocketWidth / 2;
+        const startY = rect.top + rect.height / 2 - rocketHeight / 2;
+        const endX = Math.max(16, Math.min(window.innerWidth - rocketWidth - 16, window.innerWidth * 0.5 - rocketWidth / 2));
+        const endY = -rocketHeight - 28;
+        const duration = Math.min(1150, Math.max(680, Math.round(startScrollY * 0.35)));
+        const startTime = performance.now();
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function stepFlight(now) {
+          const elapsed = now - startTime;
+          const rawProgress = Math.min(1, elapsed / duration);
+          const eased = easeInOutCubic(rawProgress);
+
+          const nextScrollY = Math.round(startScrollY * (1 - eased));
+          window.scrollTo(0, nextScrollY);
+
+          const wobbleX = Math.sin(rawProgress * Math.PI * 4) * (1 - rawProgress) * 14;
+          const currentX = startX + (endX - startX) * eased + wobbleX;
+          const currentY = startY + (endY - startY) * eased;
+          const scale = 1 + eased * 0.14;
+          const alpha = rawProgress > 0.85 ? Math.max(0, (1 - rawProgress) / 0.15) : 1;
+
+          rocketRunner.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          rocketRunner.style.opacity = alpha.toFixed(2);
+
+          if (rawProgress < 1) {
+            requestAnimationFrame(stepFlight);
+          } else {
+            window.scrollTo(0, 0);
+            rocketFlightLayer.classList.remove('is-active');
+            rocketRunner.style.transform = 'translate3d(-200px, -200px, 0)';
+            rocketRunner.style.opacity = '1';
+            backToTopBtn.classList.remove('is-launching');
+            isRocketLaunching = false;
+            updateBackToTopVisibility();
+          }
+        }
+
+        requestAnimationFrame(stepFlight);
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', launchRocketToTop);
+      }
+
       /* CANVAS INTERATIVO COM PAUSA AUTOMÁTICA EM ABA INATIVA */
       const canvas = document.getElementById('gluon-canvas');
       const ctx = canvas ? canvas.getContext('2d') : null;
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (canvas && ctx && !prefersReducedMotion) {
         let width = 0;
