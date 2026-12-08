@@ -760,7 +760,7 @@
       white-space: normal;
     }
 
-    /* BOTÃO FLUTUANTE VOLTAR AO TOPO & ANIMAÇÃO DE FOGUETE */
+    /* BOTÃO FLUTUANTE VOLTAR AO TOPO & SIMULAÇÃO HÍBRIDA DE OBRA (PINTURA + ASSEMBLAGE) */
     .back-to-top-btn {
       position: fixed;
       right: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-right, 0px));
@@ -768,7 +768,7 @@
       width: 48px;
       height: 48px;
       border-radius: 999px;
-      border: 1px solid rgba(73, 192, 115, 0.5);
+      border: 1px solid rgba(73, 192, 115, 0.48);
       background: rgba(9, 12, 10, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -780,8 +780,8 @@
       z-index: 950;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(14px) scale(0.94);
-      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition), background-color var(--transition), box-shadow var(--transition), visibility 0.26s ease;
+      transform: translateY(14px) scale(0.95);
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition), background-color var(--transition), box-shadow var(--transition), visibility 0.28s ease;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
       touch-action: manipulation;
     }
@@ -797,63 +797,45 @@
       border-color: var(--gluon-green-bright);
       background: rgba(16, 26, 20, 0.98);
       color: var(--gluon-green);
-      box-shadow: 0 0 24px var(--gluon-green-glow);
-      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 22px var(--gluon-green-glow);
+      transform: translateY(-2px) scale(1.03);
     }
 
-    .back-to-top-btn.is-launching {
-      opacity: 0.25;
-      transform: translateY(-6px) scale(0.92);
+    .back-to-top-btn.is-simulating {
+      border-color: var(--gluon-green);
+      background: rgba(73, 192, 115, 0.14);
+      color: var(--gluon-green);
     }
 
-    .rocket-btn-icon {
+    .brush-btn-icon {
       width: 22px;
       height: 22px;
       display: block;
     }
 
-    .rocket-flight-layer {
+    .work-sim-layer {
       position: fixed;
       inset: 0;
-      z-index: 995;
+      z-index: 990;
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.18s ease, visibility 0.18s ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .rocket-flight-layer.is-active {
+    .work-sim-layer.is-active {
       opacity: 1;
       visibility: visible;
     }
 
-    .rocket-runner {
+    #work-sim-canvas {
       position: fixed;
-      left: 0;
-      top: 0;
-      width: 58px;
-      height: 92px;
-      transform: translate3d(-200px, -200px, 0);
-      will-change: transform, opacity;
-      filter: drop-shadow(0 0 18px rgba(73, 192, 115, 0.55));
-    }
-
-    .rocket-trail-svg {
-      width: 100%;
-      height: 100%;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
       display: block;
-      overflow: visible;
-    }
-
-    .rocket-flame-core {
-      transform-origin: 29px 62px;
-      animation: rocketFlamePulse 0.14s infinite alternate ease-in-out;
-    }
-
-    @keyframes rocketFlamePulse {
-      0% { transform: scaleY(0.86) scaleX(0.95); opacity: 0.85; }
-      100% { transform: scaleY(1.18) scaleX(1.08); opacity: 1; }
     }
 
     /* BREAKPOINTS INTERNACIONAIS (TABLETS, FOLDABLES, SMARTPHONES) */
@@ -971,7 +953,7 @@
         scroll-behavior: auto !important;
       }
 
-      .rocket-flight-layer {
+      .work-sim-layer {
         display: none !important;
       }
     }
@@ -1233,50 +1215,23 @@
     </footer>
   </div>
 
-  <!-- Botão Voltar ao Topo + Camada de Animação de Foguete -->
+  <!-- Botão Voltar ao Topo + Camada de Simulação de Obra (Pintura + Assemblage) -->
   <button
     type="button"
     id="back-to-top-btn"
     class="back-to-top-btn"
-    aria-label="Voltar ao topo com lançamento de foguete"
+    aria-label="Voltar ao topo com simulação de construção de obra"
     title="Voltar ao topo"
   >
-    <svg class="rocket-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 2.5C15.4 5.6 16.8 9.8 16.8 14.5L14.3 16.8H9.7L7.2 14.5C7.2 9.8 8.6 5.6 12 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-      <circle cx="12" cy="10.2" r="2.1" stroke="#49C073" stroke-width="1.7" />
-      <path d="M7.4 11.4L4.2 14.2L6.8 15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M16.6 11.4L19.8 14.2L17.2 15.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M10.2 17.5L12 21.5L13.8 17.5" stroke="#49C073" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    <svg class="brush-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3.5V15.5" stroke="#49C073" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M8.5 7L12 3.5L15.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M9.4 15.8C9.4 14.3 10.6 13.2 12 13.2C13.4 13.2 14.6 14.3 14.6 15.8C14.6 17.6 13.2 18.8 12 20.5C10.8 18.8 9.4 17.6 9.4 15.8Z" fill="rgba(73, 192, 115, 0.22)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
     </svg>
   </button>
 
-  <div id="rocket-flight-layer" class="rocket-flight-layer" aria-hidden="true">
-    <div id="rocket-runner" class="rocket-runner">
-      <svg class="rocket-trail-svg" viewBox="0 0 58 92" fill="none">
-        <!-- Rastro luminoso de subida -->
-        <line x1="29" y1="68" x2="29" y2="96" stroke="#49C073" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.7" />
-        <line x1="21" y1="72" x2="18" y2="92" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
-        <line x1="37" y1="72" x2="40" y2="92" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
-
-        <!-- Chama do propulsor -->
-        <g class="rocket-flame-core">
-          <path d="M23 59L29 82L35 59C32.5 62.5 25.5 62.5 23 59Z" fill="#49C073" />
-          <path d="M26 59L29 73L32 59Z" fill="#FFFFFF" />
-        </g>
-
-        <!-- Aletas laterais -->
-        <path d="M18 42L9 53L18 55Z" fill="#0b100d" stroke="#49C073" stroke-width="1.8" stroke-linejoin="round" />
-        <path d="M40 42L49 53L40 55Z" fill="#0b100d" stroke="#49C073" stroke-width="1.8" stroke-linejoin="round" />
-
-        <!-- Corpo principal do foguete -->
-        <path d="M29 8C37.5 16.5 40.5 29.5 40.5 48.5L35.5 58.5H22.5L17.5 48.5C17.5 29.5 20.5 16.5 29 8Z" fill="#090c0a" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
-        <path d="M29 8C32.8 11.8 34.8 16.2 35.8 21H22.2C23.2 16.2 25.2 11.8 29 8Z" fill="#49C073" />
-
-        <!-- Janela / núcleo -->
-        <circle cx="29" cy="33" r="5.5" fill="#020202" stroke="#49C073" stroke-width="2" />
-        <circle cx="27.5" cy="31.5" r="1.5" fill="#FFFFFF" />
-      </svg>
-    </div>
+  <div id="work-sim-layer" class="work-sim-layer" aria-hidden="true">
+    <canvas id="work-sim-canvas"></canvas>
   </div>
 
   <script>
@@ -1393,7 +1348,7 @@
           ch3_text: 'Quick access hub to digital channels, publications and institutional destinations, including LinkedIn and connected platforms.',
           footer_slogan: 'Ecosystem of art, technology and intangibles',
           footer_rights: '© GLUONFIT - PERFORMANCE & TECHNOLOGY • CNPJ: 65.159.698/0001-38',
-          back_top_aria: 'Back to top with rocket launch',
+          back_top_aria: 'Back to top with artwork assembly simulation',
           back_top_title: 'Back to top'
         },
         es: {
@@ -1439,7 +1394,7 @@
           ch3_text: 'Centro de acceso rápido a canales digitales, publicaciones y destinos institucionales, incluyendo LinkedIn y plataformas conectadas.',
           footer_slogan: 'Ecosistema de arte, tecnología e intangibles',
           footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGÍA • CNPJ: 65.159.698/0001-38',
-          back_top_aria: 'Volver arriba con lanzamiento de cohete',
+          back_top_aria: 'Volver arriba con simulación de construcción de obra',
           back_top_title: 'Volver arriba'
         }
       };
@@ -1596,11 +1551,15 @@
       const browserBase = detectarIdiomaNavegador().split('-')[0];
       aplicarIdioma(TRANSLATIONS[browserBase] ? browserBase : 'pt', false);
 
-      /* BOTÃO VOLTAR AO TOPO COM ANIMAÇÃO DE FOGUETE */
-      const rocketFlightLayer = document.getElementById('rocket-flight-layer');
-      const rocketRunner = document.getElementById('rocket-runner');
+      /* BOTÃO VOLTAR AO TOPO: SIMULAÇÃO HÍBRIDA DE OBRA (PINTURA + ASSEMBLAGE) */
+      const workSimLayer = document.getElementById('work-sim-layer');
+      const workSimCanvas = document.getElementById('work-sim-canvas');
+      const workSimCtx = workSimCanvas ? workSimCanvas.getContext('2d') : null;
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let isRocketLaunching = false;
+
+      let simRafId = null;
+      let isSimRunning = false;
+      let cancelSimFn = null;
 
       function updateBackToTopVisibility() {
         if (!backToTopBtn) return;
@@ -1611,8 +1570,263 @@
       window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
       updateBackToTopVisibility();
 
-      function launchRocketToTop() {
-        if (isRocketLaunching) return;
+      function syncWorkSimCanvasSize() {
+        if (!workSimCanvas || !workSimCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        workSimCanvas.width = Math.floor(w * dpr);
+        workSimCanvas.height = Math.floor(h * dpr);
+        workSimCanvas.style.width = `${w}px`;
+        workSimCanvas.style.height = `${h}px`;
+        workSimCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', syncWorkSimCanvasSize, { passive: true });
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function drawHybridArtworkSimulation(ctx, vw, vh, progress, btnRect) {
+        const scale = vw < 480 ? 0.78 : vw < 860 ? 0.9 : 1;
+        const boardW = 148 * scale;
+        const boardH = 92 * scale;
+
+        // Cena compacta acompanhando a subida de forma não invasiva
+        const anchorX = Math.max(
+          boardW * 0.5 + 18,
+          Math.min(vw - boardW * 0.5 - 18, vw * 0.76)
+        );
+        const startY = Math.max(boardH + 110, Math.min(vh - 96, btnRect.top - 42));
+        const endY = Math.max(116, vh * 0.24);
+        const easedScroll = easeInOutCubic(progress);
+        const centerX = anchorX + Math.sin(progress * Math.PI * 2) * (14 * scale);
+        const centerY = startY + (endY - startY) * easedScroll;
+
+        const fadeOut = progress > 0.82 ? clamp01((1 - progress) / 0.18) : 1;
+        const boardAppear = clamp01(progress / 0.28);
+        const paintProg = clamp01((progress - 0.22) / 0.44);
+        const chipProg = clamp01((progress - 0.42) / 0.36);
+        const bondPulse = clamp01((progress - 0.70) / 0.22);
+
+        const bx = centerX - boardW / 2;
+        const by = centerY - boardH / 2;
+
+        ctx.save();
+        ctx.globalAlpha = fadeOut;
+
+        // 1. PLACA BASE (ASSEMBLAGE / PCB)
+        if (boardAppear > 0) {
+          ctx.save();
+          ctx.globalAlpha = fadeOut * boardAppear;
+
+          ctx.fillStyle = 'rgba(9, 12, 10, 0.94)';
+          ctx.strokeStyle = 'rgba(73, 192, 115, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(bx, by, boardW, boardH, 10 * scale);
+          } else {
+            ctx.rect(bx, by, boardW, boardH);
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          // Trilhas e pads da placa
+          ctx.strokeStyle = 'rgba(73, 192, 115, 0.34)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(bx + 14 * scale, by + 24 * scale);
+          ctx.lineTo(bx + 46 * scale, by + 24 * scale);
+          ctx.lineTo(bx + 58 * scale, by + 36 * scale);
+          ctx.moveTo(bx + boardW - 14 * scale, by + boardH - 22 * scale);
+          ctx.lineTo(bx + boardW - 44 * scale, by + boardH - 22 * scale);
+          ctx.lineTo(bx + boardW - 56 * scale, by + boardH - 36 * scale);
+          ctx.stroke();
+
+          const pads = [
+            [bx + 14 * scale, by + 24 * scale],
+            [bx + boardW - 14 * scale, by + boardH - 22 * scale],
+            [bx + 22 * scale, by + boardH - 18 * scale],
+            [bx + boardW - 22 * scale, by + 18 * scale]
+          ];
+          pads.forEach(([px, py]) => {
+            ctx.beginPath();
+            ctx.arc(px, py, 2.8 * scale, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        // 2. PINTURA DE TRAÇO CONTÍNUO SOBRE A OBRA
+        const strokeStartX = bx + 16 * scale;
+        const strokeStartY = by + boardH * 0.68;
+        const strokeEndX = bx + boardW - 18 * scale;
+        const strokeEndY = by + boardH * 0.34;
+        const ctrl1X = bx + boardW * 0.35;
+        const ctrl1Y = by + boardH * 0.16;
+        const ctrl2X = bx + boardW * 0.68;
+        const ctrl2Y = by + boardH * 0.86;
+
+        function cubicPoint(t) {
+          const u = 1 - t;
+          const x =
+            u * u * u * strokeStartX +
+            3 * u * u * t * ctrl1X +
+            3 * u * t * t * ctrl2X +
+            t * t * t * strokeEndX;
+          const y =
+            u * u * u * strokeStartY +
+            3 * u * u * t * ctrl1Y +
+            3 * u * t * t * ctrl2Y +
+            t * t * t * strokeEndY;
+          return { x, y };
+        }
+
+        let brushX = strokeStartX - 24 * scale;
+        let brushY = strokeStartY + 18 * scale;
+
+        if (paintProg > 0) {
+          ctx.save();
+          ctx.globalAlpha = fadeOut * clamp01(paintProg * 1.4);
+          ctx.beginPath();
+          const steps = Math.max(2, Math.floor(paintProg * 36));
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / 36) * paintProg;
+            const pt = cubicPoint(t);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = '#49C073';
+          ctx.lineWidth = 3.2 * scale;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = 1.1 * scale;
+          ctx.stroke();
+
+          const headPt = cubicPoint(paintProg);
+          brushX = headPt.x;
+          brushY = headPt.y;
+          ctx.restore();
+        }
+
+        // 3. COMPONENTE ELETRÔNICO ENCAIXANDO NA PLACA
+        const chipFinalX = centerX;
+        const chipFinalY = centerY + 2 * scale;
+        const chipW = 30 * scale;
+        const chipH = 22 * scale;
+
+        if (chipProg > 0) {
+          const chipEase = easeInOutCubic(chipProg);
+          const chipX = chipFinalX + (1 - chipEase) * (28 * scale);
+          const chipY = chipFinalY - (1 - chipEase) * (36 * scale);
+
+          ctx.save();
+          ctx.globalAlpha = fadeOut * clamp01(chipProg * 1.3);
+
+          // Pinos laterais do componente
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          for (let p = -1; p <= 1; p++) {
+            const py = chipY + p * (6 * scale);
+            ctx.fillRect(chipX - chipW / 2 - 4 * scale, py - 1 * scale, 4 * scale, 2 * scale);
+            ctx.fillRect(chipX + chipW / 2, py - 1 * scale, 4 * scale, 2 * scale);
+          }
+
+          // Corpo do componente
+          ctx.fillStyle = '#020202';
+          ctx.strokeStyle = '#49C073';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(chipX - chipW / 2, chipY - chipH / 2, chipW, chipH);
+          ctx.strokeRect(chipX - chipW / 2, chipY - chipH / 2, chipW, chipH);
+
+          // Núcleo interno branco/verde
+          ctx.fillStyle = 'rgba(73, 192, 115, 0.25)';
+          ctx.fillRect(chipX - 6 * scale, chipY - 5 * scale, 12 * scale, 10 * scale);
+
+          ctx.restore();
+        }
+
+        // Pulso de conexão quando o componente encaixa
+        if (bondPulse > 0 && bondPulse < 1) {
+          ctx.save();
+          const ringRadius = (10 + bondPulse * 24) * scale;
+          ctx.globalAlpha = fadeOut * (1 - bondPulse) * 0.65;
+          ctx.beginPath();
+          ctx.arc(chipFinalX, chipFinalY, ringRadius, 0, Math.PI * 2);
+          ctx.strokeStyle = '#49C073';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4. PINCEL ARTÍSTICO ATUANDO NA OBRA
+        if (paintProg > 0 && paintProg < 0.98) {
+          ctx.save();
+          ctx.globalAlpha = fadeOut;
+          ctx.translate(brushX, brushY);
+          ctx.rotate(-0.55);
+
+          // Cerdas com pigmento verde
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-5 * scale, -11 * scale);
+          ctx.lineTo(5 * scale, -11 * scale);
+          ctx.closePath();
+          ctx.fillStyle = '#49C073';
+          ctx.fill();
+
+          // Cabo do pincel
+          ctx.beginPath();
+          ctx.moveTo(-2.5 * scale, -11 * scale);
+          ctx.lineTo(-1.5 * scale, -28 * scale);
+          ctx.lineTo(1.5 * scale, -28 * scale);
+          ctx.lineTo(2.5 * scale, -11 * scale);
+          ctx.closePath();
+          ctx.fillStyle = '#090c0a';
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.4;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function stopHybridSimulation(snapToTop) {
+        if (simRafId) {
+          cancelAnimationFrame(simRafId);
+          simRafId = null;
+        }
+        isSimRunning = false;
+        cancelSimFn = null;
+
+        if (backToTopBtn) {
+          backToTopBtn.classList.remove('is-simulating');
+        }
+        if (workSimLayer) {
+          workSimLayer.classList.remove('is-active');
+        }
+        if (workSimCtx && workSimCanvas) {
+          workSimCtx.clearRect(0, 0, workSimCanvas.width, workSimCanvas.height);
+        }
+        if (snapToTop) {
+          window.scrollTo(0, 0);
+        }
+        updateBackToTopVisibility();
+      }
+
+      function startHybridWorkAscent() {
+        if (isSimRunning) return;
 
         const startScrollY = window.scrollY || window.pageYOffset || 0;
         if (startScrollY <= 4) {
@@ -1620,64 +1834,62 @@
           return;
         }
 
-        if (prefersReducedMotion || !rocketFlightLayer || !rocketRunner || !backToTopBtn) {
+        if (prefersReducedMotion || !workSimLayer || !workSimCanvas || !workSimCtx || !backToTopBtn) {
           window.scrollTo({ top: 0, behavior: 'auto' });
           return;
         }
 
-        isRocketLaunching = true;
-        backToTopBtn.classList.add('is-launching');
-        rocketFlightLayer.classList.add('is-active');
+        isSimRunning = true;
+        syncWorkSimCanvasSize();
+        backToTopBtn.classList.add('is-simulating');
+        workSimLayer.classList.add('is-active');
 
-        const rect = backToTopBtn.getBoundingClientRect();
-        const rocketWidth = 58;
-        const rocketHeight = 92;
-        const startX = rect.left + rect.width / 2 - rocketWidth / 2;
-        const startY = rect.top + rect.height / 2 - rocketHeight / 2;
-        const endX = Math.max(16, Math.min(window.innerWidth - rocketWidth - 16, window.innerWidth * 0.5 - rocketWidth / 2));
-        const endY = -rocketHeight - 28;
-        const duration = Math.min(1150, Math.max(680, Math.round(startScrollY * 0.35)));
+        const btnRect = backToTopBtn.getBoundingClientRect();
+        // Velocidade moderada e contemplativa (entre 1350ms e 2100ms)
+        const duration = Math.min(2100, Math.max(1350, Math.round(startScrollY * 0.62)));
         const startTime = performance.now();
 
-        function easeInOutCubic(t) {
-          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        function stepFlight(now) {
-          const elapsed = now - startTime;
-          const rawProgress = Math.min(1, elapsed / duration);
-          const eased = easeInOutCubic(rawProgress);
-
-          const nextScrollY = Math.round(startScrollY * (1 - eased));
-          window.scrollTo(0, nextScrollY);
-
-          const wobbleX = Math.sin(rawProgress * Math.PI * 4) * (1 - rawProgress) * 14;
-          const currentX = startX + (endX - startX) * eased + wobbleX;
-          const currentY = startY + (endY - startY) * eased;
-          const scale = 1 + eased * 0.14;
-          const alpha = rawProgress > 0.85 ? Math.max(0, (1 - rawProgress) / 0.15) : 1;
-
-          rocketRunner.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-          rocketRunner.style.opacity = alpha.toFixed(2);
-
-          if (rawProgress < 1) {
-            requestAnimationFrame(stepFlight);
-          } else {
-            window.scrollTo(0, 0);
-            rocketFlightLayer.classList.remove('is-active');
-            rocketRunner.style.transform = 'translate3d(-200px, -200px, 0)';
-            rocketRunner.style.opacity = '1';
-            backToTopBtn.classList.remove('is-launching');
-            isRocketLaunching = false;
-            updateBackToTopVisibility();
+        function handleUserManualScroll() {
+          if (isSimRunning) {
+            stopHybridSimulation(false);
           }
         }
 
-        requestAnimationFrame(stepFlight);
+        cancelSimFn = () => {
+          window.removeEventListener('wheel', handleUserManualScroll);
+          window.removeEventListener('touchstart', handleUserManualScroll);
+        };
+
+        window.addEventListener('wheel', handleUserManualScroll, { passive: true, once: true });
+        window.addEventListener('touchstart', handleUserManualScroll, { passive: true, once: true });
+
+        function step(now) {
+          if (!isSimRunning) return;
+
+          const elapsed = now - startTime;
+          const rawProgress = clamp01(elapsed / duration);
+          const easedScroll = easeInOutCubic(rawProgress);
+
+          window.scrollTo(0, Math.round(startScrollY * (1 - easedScroll)));
+
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          workSimCtx.clearRect(0, 0, vw, vh);
+          drawHybridArtworkSimulation(workSimCtx, vw, vh, rawProgress, btnRect);
+
+          if (rawProgress < 1) {
+            simRafId = requestAnimationFrame(step);
+          } else {
+            if (cancelSimFn) cancelSimFn();
+            stopHybridSimulation(true);
+          }
+        }
+
+        simRafId = requestAnimationFrame(step);
       }
 
       if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', launchRocketToTop);
+        backToTopBtn.addEventListener('click', startHybridWorkAscent);
       }
 
       /* CANVAS INTERATIVO COM PAUSA AUTOMÁTICA EM ABA INATIVA */
