@@ -53,7 +53,7 @@
   <meta name="twitter:image:alt" content="Logotipo GLUONFIT - PERFORMANCE &amp; TECNOLOGIA" />
 
   <!-- Schema.org JSON-LD (SEO Estruturado Avançado) -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="structured-data">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -196,11 +196,13 @@
       position: relative;
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
+    }
+
+    /* Acessibilidade: foco visível para navegação via teclado */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gluon-green-bright);
+      outline-offset: 3px;
     }
 
     .lang-controls {
@@ -229,7 +231,6 @@
     .lang-btn:focus-visible {
       border-color: var(--gluon-green-bright);
       color: var(--gluon-green);
-      outline: none;
     }
 
     .lang-btn.is-active {
@@ -358,7 +359,6 @@
     .menu-toggle:focus-visible {
       border-color: var(--gluon-green-bright);
       background: var(--gluon-green-dim);
-      outline: none;
     }
 
     .hamburger-bars {
@@ -426,7 +426,6 @@
       color: var(--gluon-green);
       background: var(--gluon-green-dim);
       transform: translateY(-1px);
-      outline: none;
     }
 
     .nav-link--instituto {
@@ -703,6 +702,34 @@
       color: inherit;
     }
 
+    .channel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+
+    .channel-header-row .card-tag {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
+    .external-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      transition: transform var(--transition), color var(--transition);
+      flex: 0 0 auto;
+    }
+
+    .channel-card:hover .external-arrow,
+    .channel-card:focus-visible .external-arrow {
+      color: var(--gluon-green);
+      transform: translate(2px, -2px);
+    }
+
     .site-footer {
       padding-block: clamp(32px, 5vh, 48px);
       padding-bottom: calc(clamp(32px, 5vh, 48px) + env(safe-area-inset-bottom, 0px));
@@ -874,6 +901,7 @@
             href="https://www.sie.com.br/gluonfit"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="INSTITUTO GLUONFIT (abre em nova aba)"
             class="nav-link nav-link--instituto"
             data-i18n="nav_instituto"
           >
@@ -883,6 +911,7 @@
             href="https://gluonfitnews.gluonfit.com.br/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GLUONFITNEWS (abre em nova aba)"
             class="nav-link nav-link--news"
           >
             GLUONFITNEWS
@@ -926,6 +955,7 @@
                 href="https://www.sie.com.br/gluonfit"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="INSTITUTO GLUONFIT (abre em nova aba)"
                 class="btn btn-outline"
                 data-i18n="nav_instituto"
               >
@@ -935,6 +965,7 @@
                 href="https://gluonfitnews.gluonfit.com.br/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GLUONFITNEWS (abre em nova aba)"
                 class="btn btn-outline"
               >
                 GLUONFITNEWS
@@ -1023,10 +1054,14 @@
               href="https://www.sie.com.br/gluonfit"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="INSTITUTO GLUONFIT (abre em nova aba)"
               class="card channel-card"
             >
               <div>
-                <span class="card-tag" data-i18n="ch1_tag">FORMAÇÃO &amp; IMPACTO</span>
+                <div class="channel-header-row">
+                  <span class="card-tag" data-i18n="ch1_tag">FORMAÇÃO &amp; IMPACTO</span>
+                  <span class="external-arrow" aria-hidden="true">↗</span>
+                </div>
                 <h3 class="card-title" data-i18n="nav_instituto">INSTITUTO GLUONFIT</h3>
                 <p class="card-text" data-i18n="ch1_text">
                   Cursos, capacitações e iniciativas ligadas ao ecossistema educacional, social e ambiental da GLUONFIT - PERFORMANCE &amp; TECNOLOGIA.
@@ -1038,10 +1073,14 @@
               href="https://gluonfitnews.gluonfit.com.br/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GLUONFITNEWS (abre em nova aba)"
               class="card channel-card"
             >
               <div>
-                <span class="card-tag" data-i18n="ch2_tag">EDITORIAL &amp; ANÁLISES</span>
+                <div class="channel-header-row">
+                  <span class="card-tag" data-i18n="ch2_tag">EDITORIAL &amp; ANÁLISES</span>
+                  <span class="external-arrow" aria-hidden="true">↗</span>
+                </div>
                 <h3 class="card-title">GLUONFITNEWS</h3>
                 <p class="card-text" data-i18n="ch2_text">
                   Portal de notícias, análises técnicas e conteúdos sobre tecnologia, criação humana e inovação.
@@ -1053,10 +1092,14 @@
               href="https://linktr.ee/GluonFit?utm_source=linktree_profile_share&ltsid=db3eb262-4537-46e4-bb7f-5d4384e1fa3d"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="HUB DE REDES &amp; LINKEDIN (abre em nova aba)"
               class="card channel-card"
             >
               <div>
-                <span class="card-tag" data-i18n="ch3_tag">REDES &amp; LINKEDIN</span>
+                <div class="channel-header-row">
+                  <span class="card-tag" data-i18n="ch3_tag">REDES &amp; LINKEDIN</span>
+                  <span class="external-arrow" aria-hidden="true">↗</span>
+                </div>
                 <h3 class="card-title" data-i18n="ch3_title">HUB DE REDES &amp; LINKEDIN</h3>
                 <p class="card-text" data-i18n="ch3_text">
                   Central de acesso rápido aos canais digitais, publicações e direcionamentos institucionais, incluindo LinkedIn e plataformas conectadas.
@@ -1158,6 +1201,7 @@
       const TRANSLATIONS = {
         en: {
           htmlLang: 'en',
+          ogLocale: 'en_US',
           pageTitle: 'GLUONFIT ECOSYSTEM',
           metaDescription: 'Ecosystem of art, technology and intangible assets of GLUONFIT - PERFORMANCE & TECHNOLOGY and BALLAST movement, by Lucas Lanz Salari: creation, management and licensing with social impact.',
           socialDescription: 'Ecosystem of art, technology and intangibles: creation, management and licensing of works, brands, rights and patents with social impact.',
@@ -1201,6 +1245,7 @@
         },
         es: {
           htmlLang: 'es',
+          ogLocale: 'es_ES',
           pageTitle: 'ECOSISTEMA GLUONFIT',
           metaDescription: 'Ecosistema de arte, tecnología y activos intangibles de GLUONFIT - PERFORMANCE & TECNOLOGÍA y movimiento LASTRE, de Lucas Lanz Salari: creación, gestión y licenciamiento con impacto social.',
           socialDescription: 'Ecosistema de arte, tecnología e intangibles: creación, gestión y licenciamiento de obras, marcas, derechos y patentes con impacto social.',
@@ -1211,7 +1256,7 @@
           perf_word: 'PERFORMANCE',
           eyebrow: 'Movimiento LASTRE • Origen Humano Real',
           hero_slogan: 'Ecosistema de arte, tecnología e intangibles',
-          hero_desc: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA es un ecosistema de arte, tecnología y activos intangibles que crea, gestiona y licencia obras, marcas, derechos y patentes, uniendo tecnología y sociedad a través del arte. Integra el movimiento LASTRE, de Lucas Lanz Salari, como creadora que defiende el origen humano real, la materia y la responsabilidad al romper patrones de creación por IA. Opera en assemblage con circuitos, electrónica y bioarte y pintura en lienzo con formas, curvas, trazos y naturaleza, aplicando Abstraccionismo Gestual de Línea Contínua, fricción física y Pasaporte de Humanidad. Además, en el Instituto GLUONFIT, ofrece cursos y mantiene un frente social y ambiental en alianza para reciclaje, seleccionando a cambio solo los componentes y residuos para las obras.',
+          hero_desc: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA es un ecosistema de arte, tecnología y activos intangibles que crea, gestiona y licencia obras, marcas, derechos y patentes, uniendo tecnología y sociedad a través del arte. Integra el movimiento LASTRE, de Lucas Lanz Salari, como creadora que defiende el origen humano real, la materia y la responsabilidad al romper patrones de creación por IA. Opera en assemblage con circuitos, electrónica y bioarte y pintura en lienzo con formas, curvas, trazos y naturaleza, aplicando Abstraccionismo Gestual de Línea Continua, fricción física y Pasaporte de Humanidad. Además, en el Instituto GLUONFIT, ofrece cursos y mantiene un frente social y ambiental en alianza para reciclaje, seleccionando a cambio solo los componentes y residuos para las obras.',
           cta_brand: 'Explorar Nuestra Marca',
           brand_kicker: '01 • Presentación Institucional',
           brand_title: 'Nuestra Marca: Arquitectura, Anatomía y Retorno a lo Real',
@@ -1248,12 +1293,14 @@
       const ORIGINAL_TITLE = document.title;
       const metaDescEl = document.querySelector('meta[name="description"]');
       const ORIGINAL_META_DESC = metaDescEl ? metaDescEl.getAttribute('content') : '';
+      const ogLocaleEl = document.querySelector('meta[property="og:locale"]');
       const ogTitleEl = document.querySelector('meta[property="og:title"]');
       const ogDescEl = document.querySelector('meta[property="og:description"]');
       const ORIGINAL_OG_DESC = ogDescEl ? ogDescEl.getAttribute('content') : '';
       const twTitleEl = document.querySelector('meta[name="twitter:title"]');
       const twDescEl = document.querySelector('meta[name="twitter:description"]');
       const ORIGINAL_TW_DESC = twDescEl ? twDescEl.getAttribute('content') : '';
+      const structuredDataEl = document.getElementById('structured-data');
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
@@ -1279,9 +1326,41 @@
         return String(candidates[0] || 'pt-BR').toLowerCase();
       }
 
-      function aplicarIdioma(langCode) {
+      function sincronizarUrlIdioma(activeLang) {
+        if (!window.history || typeof window.history.replaceState !== 'function') return;
+        try {
+          const url = new URL(window.location.href);
+          if (activeLang === 'pt') {
+            url.searchParams.delete('lang');
+          } else {
+            url.searchParams.set('lang', activeLang);
+          }
+          window.history.replaceState({}, '', url.toString());
+        } catch (_) {
+          // Ignora silenciosamente em ambientes sem suporte a manipulação de URL
+        }
+      }
+
+      function atualizarSchemaIdioma(htmlLang) {
+        if (!structuredDataEl) return;
+        try {
+          const data = JSON.parse(structuredDataEl.textContent);
+          if (data && Array.isArray(data['@graph'])) {
+            const webPage = data['@graph'].find((item) => item['@type'] === 'WebPage');
+            if (webPage) {
+              webPage.inLanguage = htmlLang;
+              structuredDataEl.textContent = JSON.stringify(data, null, 2);
+            }
+          }
+        } catch (_) {
+          // Mantém o JSON-LD original caso o parser falhe
+        }
+      }
+
+      function aplicarIdioma(langCode, updateUrl) {
         const base = (langCode || 'pt').split('-')[0].toLowerCase();
         const activeLang = TRANSLATIONS[base] ? base : 'pt';
+        const nextHtmlLang = activeLang === 'pt' ? 'pt-BR' : TRANSLATIONS[activeLang].htmlLang;
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
@@ -1293,7 +1372,7 @@
           }
         });
 
-        document.documentElement.lang = activeLang === 'pt' ? 'pt-BR' : TRANSLATIONS[activeLang].htmlLang;
+        document.documentElement.lang = nextHtmlLang;
 
         const nextTitle = activeLang === 'pt'
           ? ORIGINAL_TITLE
@@ -1313,14 +1392,23 @@
           ? ORIGINAL_OG_DESC
           : (TRANSLATIONS[activeLang].socialDescription || TRANSLATIONS[activeLang].metaDescription || ORIGINAL_OG_DESC);
 
+        if (ogLocaleEl) {
+          ogLocaleEl.setAttribute('content', activeLang === 'pt' ? 'pt_BR' : TRANSLATIONS[activeLang].ogLocale);
+        }
         if (ogTitleEl) ogTitleEl.setAttribute('content', nextTitle);
         if (ogDescEl) ogDescEl.setAttribute('content', nextSocialDesc);
         if (twTitleEl) twTitleEl.setAttribute('content', nextTitle);
         if (twDescEl) twDescEl.setAttribute('content', activeLang === 'pt' ? ORIGINAL_TW_DESC : nextSocialDesc);
 
+        atualizarSchemaIdioma(nextHtmlLang);
+
         langButtons.forEach((btn) => {
           btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === activeLang);
         });
+
+        if (updateUrl) {
+          sincronizarUrlIdioma(activeLang);
+        }
 
         fitHeroBrandTitle();
       }
@@ -1328,39 +1416,14 @@
       langButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const chosen = btn.getAttribute('data-set-lang') || 'pt';
-          aplicarIdioma(chosen);
+          aplicarIdioma(chosen, true);
         });
       });
 
       const browserBase = detectarIdiomaNavegador().split('-')[0];
-      aplicarIdioma(TRANSLATIONS[browserBase] ? browserBase : 'pt');
+      aplicarIdioma(TRANSLATIONS[browserBase] ? browserBase : 'pt', false);
 
-      const blockEvent = (e) => {
-        e.preventDefault();
-        return false;
-      };
-
-      document.addEventListener('contextmenu', blockEvent, { capture: true });
-      document.addEventListener('copy', blockEvent, { capture: true });
-      document.addEventListener('cut', blockEvent, { capture: true });
-      document.addEventListener('selectstart', blockEvent, { capture: true });
-      document.addEventListener('dragstart', blockEvent, { capture: true });
-
-      window.addEventListener('keydown', (e) => {
-        const key = (e.key || '').toLowerCase();
-        const ctrlOrMeta = e.ctrlKey || e.metaKey;
-
-        if (
-          e.key === 'F12' ||
-          (ctrlOrMeta && ['u', 's', 'c', 'x', 'a', 'p'].includes(key)) ||
-          (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key))
-        ) {
-          e.preventDefault();
-          e.stopPropagation();
-          return false;
-        }
-      }, { capture: true });
-
+      /* CANVAS INTERATIVO COM PAUSA AUTOMÁTICA EM ABA INATIVA */
       const canvas = document.getElementById('gluon-canvas');
       const ctx = canvas ? canvas.getContext('2d') : null;
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1370,6 +1433,7 @@
         let height = 0;
         let dpr = 1;
         let tick = 0;
+        let rafId = null;
 
         const pointer = { x: -9999, y: -9999, active: false };
 
@@ -1457,6 +1521,11 @@
         }
 
         function animate() {
+          if (document.hidden) {
+            rafId = null;
+            return;
+          }
+
           tick += 1;
           ctx.clearRect(0, 0, width, height);
 
@@ -1546,10 +1615,16 @@
             }
           }
 
-          requestAnimationFrame(animate);
+          rafId = requestAnimationFrame(animate);
         }
 
-        requestAnimationFrame(animate);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !rafId) {
+            rafId = requestAnimationFrame(animate);
+          }
+        });
+
+        rafId = requestAnimationFrame(animate);
       }
     })();
   </script>
