@@ -1762,7 +1762,7 @@
           channels_title: 'DIGITAL CHANNELS',
           channels_lead: 'Access directly the institutional environments, editorial platforms and connection hubs of GLUONFIT - PERFORMANCE & TECHNOLOGY to follow releases, training, articles and updates across networks.',
           ch1_tag: 'TRAINING & IMPACT',
-          ch1_text: 'Courses, training and initiatives connected to the educational, community and environmental ecosystem of GLUONFIT - PERFORMANCE & TECHNOLOGY.',
+          ch1_text: 'Courses, training and initiatives connected to the educational, community and environmental ecosystem of GLUONFIT - PERFORMANCE & TECNOLOGIA.',
           ch2_tag: 'COMMUNICATION & NEWS',
           ch2_text: 'Communication, information, and news channel and portal covering technology and the GLUONFIT - PERFORMANCE & TECHNOLOGY ecosystem.',
           ch3_tag: 'NETWORKS',
@@ -1798,7 +1798,7 @@
           p2_tag: 'PILAR 02 - INGENIERÍA, PATENTES & ESCALA',
           p2_text: 'Ecosistema de arte, tecnología e intangibles: creación, gestión y licenciamiento.',
           g_tag: 'COHESIÓN FUNDAMENTAL',
-          g_text: 'En física de partículas, el gluón es el bosón responsable de mantener unidos a los quarks, garantizando que la materia física exista con solidez. En la creación de Lucas Lanz Salari, funde materia mineral bruta (yeso, concreto, cobre, tierra) y vestigios de la era digital (placas de circuito, procesadores y hardware recuperado).',
+          g_text: 'En física de partículas, el gluón es el bosón responsable de mantener unidos a los quarks, garantizando que la materia física exista con solidez. En la creación de Lucas Lanz Salari, funde materia mineral bruta (yeso, concreto, cobre, tierra) y vestígios de la era digital (placas de circuito, procesadores y hardware recuperado).',
           f_tag: 'ENCAJE DE INGENIERÍA',
           f_text: 'En ingeniería mecánica y de sistemas, fit significa ajuste exacto, tolerancia cero al desperdicio e integración inteligente entre piezas - aplicado tanto a esculturas exclusivas como a moldes, compuestos mineral-electrónicos y herramientas para artistas y creadores.',
           perf_tag: 'EJECUCIÓN HUMANA REAL',
@@ -2139,16 +2139,48 @@
         });
       }
 
+      function triggerDownloadUrl(url, fileName, revokeAfter) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        link.rel = 'noopener';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => {
+          if (link.parentNode) {
+            link.parentNode.removeChild(link);
+          }
+          if (revokeAfter && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+            URL.revokeObjectURL(url);
+          }
+        }, 1200);
+      }
+
       function downloadStampPng() {
         if (!stampCanvas) return;
         renderLastroStampCanvas();
+
+        const fileName = `selo-movimento-lastro-${currentStampStyle}.png`;
+
         try {
-          const link = document.createElement('a');
-          link.download = `selo-movimento-lastro-${currentStampStyle}.png`;
-          link.href = stampCanvas.toDataURL('image/png');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          if (typeof stampCanvas.toBlob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            stampCanvas.toBlob((blob) => {
+              if (blob) {
+                const blobUrl = URL.createObjectURL(blob);
+                triggerDownloadUrl(blobUrl, fileName, true);
+                setStatusMessage(getLocalePhrase('downloaded_msg'));
+                return;
+              }
+              const fallbackDataUrl = stampCanvas.toDataURL('image/png');
+              triggerDownloadUrl(fallbackDataUrl, fileName, false);
+              setStatusMessage(getLocalePhrase('downloaded_msg'));
+            }, 'image/png');
+            return;
+          }
+
+          const dataUrl = stampCanvas.toDataURL('image/png');
+          triggerDownloadUrl(dataUrl, fileName, false);
           setStatusMessage(getLocalePhrase('downloaded_msg'));
         } catch (_) {
           copyHashtagToClipboard();
@@ -2159,41 +2191,59 @@
         const shareText = `${getLocalePhrase('share_post_text')} #MovimentoLastro`;
         const shareUrl = window.location.href;
 
-        if (stampCanvas && typeof stampCanvas.toBlob === 'function' && navigator.share) {
-          stampCanvas.toBlob((blob) => {
-            if (blob && typeof File !== 'undefined' && navigator.canShare) {
-              const file = new File([blob], `movimento-lastro-${currentStampStyle}.png`, { type: 'image/png' });
-              if (navigator.canShare({ files: [file] })) {
-                navigator.share({
-                  title: '#MovimentoLastro',
-                  text: shareText,
-                  files: [file]
-                }).then(() => {
-                  setStatusMessage(getLocalePhrase('shared_msg'));
-                }).catch(() => {});
-                return;
+        if (navigator.share) {
+          if (stampCanvas && typeof stampCanvas.toBlob === 'function' && typeof File !== 'undefined' && navigator.canShare) {
+            stampCanvas.toBlob((blob) => {
+              if (blob) {
+                const file = new File([blob], `movimento-lastro-${currentStampStyle}.png`, { type: 'image/png' });
+                if (navigator.canShare({ files: [file] })) {
+                  navigator.share({
+                    title: '#MovimentoLastro',
+                    text: shareText,
+                    files: [file]
+                  }).then(() => {
+                    setStatusMessage(getLocalePhrase('shared_msg'));
+                  }).catch(() => {
+                    navigator.share({
+                      title: '#MovimentoLastro',
+                      text: shareText,
+                      url: shareUrl
+                    }).then(() => {
+                      setStatusMessage(getLocalePhrase('shared_msg'));
+                    }).catch(() => {
+                      openSocialIntent('whatsapp');
+                    });
+                  });
+                  return;
+                }
               }
-            }
-            navigator.share({
-              title: '#MovimentoLastro',
-              text: shareText,
-              url: shareUrl
-            }).then(() => {
-              setStatusMessage(getLocalePhrase('shared_msg'));
-            }).catch(() => {});
-          }, 'image/png');
-          return;
-        }
 
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
-        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-        if (!opened) {
-          copyTextSafe(`${shareText} ${shareUrl}`, () => {
-            setStatusMessage(getLocalePhrase('copied_msg'));
+              navigator.share({
+                title: '#MovimentoLastro',
+                text: shareText,
+                url: shareUrl
+              }).then(() => {
+                setStatusMessage(getLocalePhrase('shared_msg'));
+              }).catch(() => {
+                openSocialIntent('whatsapp');
+              });
+            }, 'image/png');
+            return;
+          }
+
+          navigator.share({
+            title: '#MovimentoLastro',
+            text: shareText,
+            url: shareUrl
+          }).then(() => {
+            setStatusMessage(getLocalePhrase('shared_msg'));
+          }).catch(() => {
+            openSocialIntent('whatsapp');
           });
           return;
         }
-        setStatusMessage(getLocalePhrase('shared_msg'));
+
+        openSocialIntent('whatsapp');
       }
 
       function openSocialIntent(network) {
