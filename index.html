@@ -911,6 +911,87 @@
       margin-top: 16px;
     }
 
+    /* MODAL DE PREVIA / SALVAMENTO NO PROPRIO SITE */
+    .stamp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(2, 2, 2, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .stamp-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .stamp-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #090e0b;
+      border: 1px solid var(--border-green);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stamp-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stamp-modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-white);
+    }
+
+    .stamp-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stamp-modal-img-wrap {
+      background: rgba(2, 2, 2, 0.7);
+      border: 1px solid rgba(73, 192, 115, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stamp-modal-preview-img {
+      display: block;
+      max-width: 100%;
+      max-height: 52vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .stamp-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1140,14 +1221,16 @@
 
       .hero-actions,
       .section-actions,
-      .share-buttons-group {
+      .share-buttons-group,
+      .stamp-modal-actions {
         flex-direction: column;
         align-items: stretch;
       }
 
       .hero-actions .btn,
       .section-actions .btn,
-      .share-buttons-group .btn {
+      .share-buttons-group .btn,
+      .stamp-modal-actions .btn {
         width: 100%;
       }
 
@@ -1585,6 +1668,27 @@
     </footer>
   </div>
 
+  <!-- Modal proprio no site para salvar ou compartilhar em dispositivos com restricao de download direto -->
+  <div id="stamp-save-modal" class="stamp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stamp-modal-title">
+    <div class="stamp-modal-card">
+      <div class="stamp-modal-header">
+        <h3 id="stamp-modal-title" class="stamp-modal-title">#MovimentoLastro - PNG</h3>
+        <button type="button" id="stamp-modal-close-btn" class="stamp-modal-close" aria-label="Fechar janela">X</button>
+      </div>
+      <p class="card-text" id="stamp-modal-help-text" style="font-size: 0.84rem;">
+        Toque em Compartilhar / Salvar ou toque e segure na imagem abaixo para salvar em Fotos.
+      </p>
+      <div class="stamp-modal-img-wrap">
+        <img id="stamp-modal-preview-img" alt="Selo #MovimentoLastro pronto para salvar" />
+      </div>
+      <div class="stamp-modal-actions">
+        <button type="button" id="stamp-modal-share-btn" class="btn btn-primary btn-sm">Compartilhar / Salvar</button>
+        <a id="stamp-modal-direct-link" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Abrir Imagem</a>
+        <button type="button" id="stamp-modal-done-btn" class="btn btn-outline btn-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Botao Voltar ao Topo + Camada de Simulacao de Obra (Pintura + Assemblage) -->
   <button
     type="button"
@@ -1646,7 +1750,7 @@
             setMenuOpen(false);
             menuToggle.focus();
           }
-        });
+        }, { passive: true });
 
         window.addEventListener('resize', () => {
           if (window.innerWidth > 1060 && primaryNav.classList.contains('is-open')) {
@@ -1740,6 +1844,7 @@
           copied_msg: 'Copied #MovimentoLastro to clipboard. Ready to paste and share.',
           downloaded_msg: 'Downloaded the #MovimentoLastro stamp image in PNG format.',
           shared_msg: 'Shared #MovimentoLastro with the community.',
+          modal_help_msg: 'Tap Share / Save or press and hold the image below to save it to Photos.',
           share_post_text: 'Real human creation, physical matter and authorship responsibility. Join the community #MovimentoLastro',
           canvas_top_tag: 'REAL COMMUNITY - HUMAN ORIGIN',
           canvas_headline: 'REAL HUMAN CREATION',
@@ -1747,7 +1852,7 @@
           canvas_footer: 'GLUONFIT - PERFORMANCE & TECHNOLOGY',
           inst_kicker: '03 - Education, Training & ESG Commitment',
           inst_title: 'INSTITUTE GLUONFIT: Courses and Community & Environmental Front',
-          inst_lead: 'As the educational and ESG impact arm of GLUONFIT - PERFORMANCE & TECHNOLOGY, INSTITUTE GLUONFIT connects technical training and community-environmental responsibility by combining knowledge sharing, a recycling partnership, and ethical material reuse in artistic production.',
+          inst_lead: 'As the educational and ESG impact arm of GLUONFIT - PERFORMANCE & TECNOLOGIA, INSTITUTE GLUONFIT connects technical training and community-environmental responsibility by combining knowledge sharing, a recycling partnership, and ethical material reuse in artistic production.',
           inst_c1_tag: 'EDUCATION & TRAINING',
           inst_c1_title: 'Courses and Practical Training',
           inst_c1_text: 'INSTITUTE GLUONFIT offers courses and learning tracks focused on technology, technical craft, creative processes, and developing practical skills connected to the real world.',
@@ -1835,6 +1940,7 @@
           copied_msg: 'Se copió #MovimentoLastro al portapapeles. Listo para pegar y compartir.',
           downloaded_msg: 'Se descargó la imagen del sello #MovimentoLastro en PNG.',
           shared_msg: 'Se compartió #MovimentoLastro con la comunidad.',
+          modal_help_msg: 'Toca Compartir / Guardar o mantén presionada la imagen de abajo para guardarla en Fotos.',
           share_post_text: 'Creación humana real, materia física y responsabilidad de autoría. Súmate a la comunidad #MovimentoLastro',
           canvas_top_tag: 'COMUNIDAD REAL - ORIGEN HUMANO',
           canvas_headline: 'CREACIÓN HUMANA REAL',
@@ -1864,7 +1970,7 @@
           ch3_title: 'HUB DE REDES',
           ch3_text: 'Centro de acceso rápido a canales digitales, publicaciones y destinos institucionales en plataformas conectadas.',
           footer_slogan: 'Ecosistema de arte, tecnología e intangibles',
-          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGÍA - CNPJ: 65.159.698/0001-38',
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGIA - CNPJ: 65.159.698/0001-38',
           back_top_aria: 'Volver arriba con simulación de construcción de obra',
           back_top_title: 'Volver arriba'
         }
@@ -1887,6 +1993,7 @@
         copied_msg: 'Hashtag #MovimentoLastro copiada. Pronta para colar e compartilhar.',
         downloaded_msg: 'Imagem do selo #MovimentoLastro baixada em PNG.',
         shared_msg: 'Compartilhamento da comunidade #MovimentoLastro acionado.',
+        modal_help_msg: 'Toque em Compartilhar / Salvar ou toque e segure na imagem abaixo para salvar em Fotos.',
         share_post_text: 'Criação humana real, matéria física e responsabilidade de autoria. Faça parte da comunidade #MovimentoLastro',
         canvas_top_tag: 'COMUNIDADE REAL - ORIGEM HUMANA',
         canvas_headline: 'CRIAÇÃO HUMANA REAL',
@@ -1932,8 +2039,18 @@
       const shareLinkedinBtn = document.getElementById('share-linkedin-btn');
       const lastroStatusMsg = document.getElementById('lastro-status-msg');
 
+      const stampModalBackdrop = document.getElementById('stamp-save-modal');
+      const stampModalCloseBtn = document.getElementById('stamp-modal-close-btn');
+      const stampModalDoneBtn = document.getElementById('stamp-modal-done-btn');
+      const stampModalShareBtn = document.getElementById('stamp-modal-share-btn');
+      const stampModalDirectLink = document.getElementById('stamp-modal-direct-link');
+      const stampModalPreviewImg = document.getElementById('stamp-modal-preview-img');
+      const stampModalHelpText = document.getElementById('stamp-modal-help-text');
+
       let currentLangKey = 'pt';
       let currentStampStyle = 'selo_quadrado';
+      let latestModalBlob = null;
+      let latestModalUrl = '';
 
       function getLocalePhrase(key) {
         if (currentLangKey === 'pt') {
@@ -1947,6 +2064,79 @@
         if (lastroStatusMsg) {
           lastroStatusMsg.textContent = msg;
         }
+      }
+
+      function isAppleTouchDevice() {
+        const ua = navigator.userAgent || '';
+        const platform = navigator.platform || '';
+        return /iPhone|iPad|iPod/i.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function closeStampSaveModal() {
+        if (stampModalBackdrop) {
+          stampModalBackdrop.classList.remove('is-open');
+        }
+      }
+
+      function openStampSaveModal(blob, dataUrl, fileName) {
+        if (!stampModalBackdrop || !stampModalPreviewImg) return;
+        latestModalBlob = blob || null;
+        if (latestModalUrl && latestModalUrl.startsWith('blob:') && typeof URL !== 'undefined') {
+          URL.revokeObjectURL(latestModalUrl);
+          latestModalUrl = '';
+        }
+
+        let previewSrc = dataUrl || '';
+        if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          latestModalUrl = URL.createObjectURL(blob);
+          previewSrc = latestModalUrl;
+        }
+
+        stampModalPreviewImg.src = previewSrc;
+        if (stampModalHelpText) {
+          stampModalHelpText.textContent = getLocalePhrase('modal_help_msg');
+        }
+        if (stampModalDirectLink) {
+          stampModalDirectLink.href = previewSrc;
+          stampModalDirectLink.download = fileName;
+        }
+        stampModalBackdrop.classList.add('is-open');
+      }
+
+      if (stampModalCloseBtn) stampModalCloseBtn.addEventListener('click', closeStampSaveModal);
+      if (stampModalDoneBtn) stampModalDoneBtn.addEventListener('click', closeStampSaveModal);
+      if (stampModalBackdrop) {
+        stampModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === stampModalBackdrop) {
+            closeStampSaveModal();
+          }
+        });
+      }
+      if (stampModalShareBtn) {
+        stampModalShareBtn.addEventListener('click', () => {
+          const shareText = `${getLocalePhrase('share_post_text')} #MovimentoLastro`;
+          const fileName = `selo-movimento-lastro-${currentStampStyle}.png`;
+          if (navigator.share && latestModalBlob && typeof File !== 'undefined') {
+            const file = new File([latestModalBlob], fileName, { type: 'image/png' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              navigator.share({
+                title: '#MovimentoLastro',
+                text: shareText,
+                files: [file]
+              }).then(() => {
+                setStatusMessage(getLocalePhrase('shared_msg'));
+              }).catch(() => {});
+              return;
+            }
+          }
+          if (navigator.share) {
+            navigator.share({
+              title: '#MovimentoLastro',
+              text: shareText,
+              url: window.location.href
+            }).catch(() => {});
+          }
+        });
       }
 
       function renderLastroStampCanvas() {
@@ -2139,7 +2329,7 @@
         });
       }
 
-      function triggerDownloadUrl(url, fileName, revokeAfter) {
+      function triggerDirectDownload(url, fileName, revokeAfter) {
         const link = document.createElement('a');
         link.href = url;
         link.download = fileName;
@@ -2154,7 +2344,7 @@
           if (revokeAfter && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
             URL.revokeObjectURL(url);
           }
-        }, 1200);
+        }, 1500);
       }
 
       function downloadStampPng() {
@@ -2162,27 +2352,40 @@
         renderLastroStampCanvas();
 
         const fileName = `selo-movimento-lastro-${currentStampStyle}.png`;
+        const dataUrl = stampCanvas.toDataURL('image/png');
 
         try {
-          if (typeof stampCanvas.toBlob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          if (typeof stampCanvas.toBlob === 'function') {
             stampCanvas.toBlob((blob) => {
-              if (blob) {
+              if (isAppleTouchDevice()) {
+                openStampSaveModal(blob, dataUrl, fileName);
+                setStatusMessage(getLocalePhrase('modal_help_msg'));
+                return;
+              }
+
+              if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
                 const blobUrl = URL.createObjectURL(blob);
-                triggerDownloadUrl(blobUrl, fileName, true);
+                triggerDirectDownload(blobUrl, fileName, true);
                 setStatusMessage(getLocalePhrase('downloaded_msg'));
                 return;
               }
-              const fallbackDataUrl = stampCanvas.toDataURL('image/png');
-              triggerDownloadUrl(fallbackDataUrl, fileName, false);
+
+              triggerDirectDownload(dataUrl, fileName, false);
               setStatusMessage(getLocalePhrase('downloaded_msg'));
             }, 'image/png');
             return;
           }
 
-          const dataUrl = stampCanvas.toDataURL('image/png');
-          triggerDownloadUrl(dataUrl, fileName, false);
+          if (isAppleTouchDevice()) {
+            openStampSaveModal(null, dataUrl, fileName);
+            setStatusMessage(getLocalePhrase('modal_help_msg'));
+            return;
+          }
+
+          triggerDirectDownload(dataUrl, fileName, false);
           setStatusMessage(getLocalePhrase('downloaded_msg'));
         } catch (_) {
+          openStampSaveModal(null, dataUrl, fileName);
           copyHashtagToClipboard();
         }
       }
