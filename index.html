@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Seguranca de transporte e politicas no cliente -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' https:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https:;" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -16,6 +16,7 @@
   <title>ECOSSISTEMA GLUONFIT - GLUONFIT - PERFORMANCE &amp; TECNOLOGIA | Lucas Lanz Salari</title>
   <meta name="description" content="A GLUONFIT - PERFORMANCE &amp; TECNOLOGIA é um ecossistema de arte, tecnologia e ativos intangíveis que cria, gere e licencia obras, marcas, direitos e patentes, unindo tecnologia e comunidade pela arte, integrando o MOVIMENTO LASTRO e o portal GLUONFITNEWS." />
   <meta name="keywords" content="gluonfit, GLUONFIT, Gluonfit, gluonfitnews, GLUONFITNEWS, Gluonfitnews, gluonfit news, GLUONFIT NEWS, gluonfit performance tecnologia, GLUONFIT - PERFORMANCE &amp; TECNOLOGIA, movimento lastro, MOVIMENTO LASTRO, lucas lanz salari, Lucas Lanz Salari, artes, arte, tecnologia, tecnologias, ecossistema de arte tecnologia e intangiveis, arte fisica, assemblage, circuitos eletronicos, bioarte, pintura em tela, Abstracionismo Gestual de Linha Continua, atrito fisico, Passaporte de Humanidade, INSTITUTO GLUONFIT, instituto gluonfit, propriedade intelectual, patentes, licenciamento, reciclagem, arte sem IA, direitos autorais, autoria humana, art syndication, crowdfunding" />
+  <meta name="language" content="pt-BR" />
   <meta name="author" content="Lucas Lanz Salari - GLUONFIT - PERFORMANCE &amp; TECNOLOGIA" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -351,7 +352,7 @@
       color: var(--ink-muted);
     }
 
-    /* HEADER & MENU RESPONSIVO (3 PAUSINHOS / HAMBURGUER) */
+    /* HEADER & MENU RESPONSIVO */
     .site-header {
       position: fixed;
       top: 0;
@@ -608,6 +609,11 @@
       transition: var(--transition);
       text-align: center;
       touch-action: manipulation;
+    }
+
+    .btn.is-pending {
+      opacity: 0.72;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -1285,11 +1291,11 @@
 
         <nav class="nav-bar" id="primary-nav" aria-label="Navegação principal">
           <a href="#marca" class="nav-link" data-i18n="nav_brand">NOSSA MARCA</a>
-          <a href="#movimento-lastro" class="nav-link nav-link--lastro" data-i18n="nav_lastro">MOVIMENTO LASTRO</a>
+          <a href="#movimento-lastro" class="nav-link nav-link--lastro" translate="no">MOVIMENTO LASTRO</a>
           <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">PORTFÓLIO</a>
-          <a href="#art-syndication" class="nav-link" data-i18n="nav_syndication">ART SYNDICATION</a>
-          <a href="#instituto" class="nav-link nav-link--instituto" data-i18n="nav_instituto">INSTITUTO GLUONFIT</a>
-          <a href="#news" class="nav-link nav-link--news">GLUONFITNEWS</a>
+          <a href="#art-syndication" class="nav-link" translate="no">ART SYNDICATION</a>
+          <a href="#instituto" class="nav-link nav-link--instituto" translate="no">INSTITUTO GLUONFIT</a>
+          <a href="#news" class="nav-link nav-link--news" translate="no">GLUONFITNEWS</a>
           <a href="#canais" class="nav-link" data-i18n="nav_channels">CANAIS DIGITAIS</a>
         </nav>
 
@@ -1313,7 +1319,7 @@
             </div>
 
             <h1 class="hero-title" id="hero-brand-title">
-              <span class="gluon-part">GLUON</span>FIT<span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
+              <span class="gluon-part" translate="no">GLUON</span><span translate="no">FIT</span><span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
             </h1>
 
             <p class="hero-slogan" data-i18n="hero_slogan">
@@ -1340,7 +1346,7 @@
           <div class="grid-2" style="margin-bottom: 28px;">
             <article class="card">
               <span class="card-tag" data-i18n="p1_tag">PILAR 01 - AUTORIA &amp; NARRATIVA</span>
-              <h3 class="card-title">Lucas Lanz Salari</h3>
+              <h3 class="card-title" translate="no">Lucas Lanz Salari</h3>
               <p class="card-text" data-i18n="p1_text">
                 Lucas Lanz Salari é artista plástico, jornalista, empreendedor, escritor e ativista político e social. Trabalhando na interseção entre tecnologia e humanidades, seu trabalho busca integrar a prática tecnológica, a reflexão crítica e a ação cívica com perspectivas filosóficas, sociológicas e artísticas.
               </p>
@@ -1348,7 +1354,7 @@
 
             <article class="card">
               <span class="card-tag" data-i18n="p2_tag">PILAR 02 - ENGENHARIA, PATENTES &amp; ESCALA</span>
-              <h3 class="card-title"><span class="brand-lockup">GLUONFIT<span class="dash-straight">-</span><span data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span></span></h3>
+              <h3 class="card-title"><span class="brand-lockup"><span translate="no">GLUONFIT</span><span class="dash-straight">-</span><span data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span></span></h3>
               <p class="card-text" data-i18n="p2_text">
                 Ecossistema de arte, tecnologia e intangíveis: criação, gestão e licenciamento.
               </p>
@@ -1358,7 +1364,7 @@
           <div class="grid-4">
             <article class="card">
               <span class="card-tag" data-i18n="g_tag">COESÃO FUNDAMENTAL</span>
-              <h3 class="card-title"><span class="text-green">GLUON</span></h3>
+              <h3 class="card-title"><span class="text-green" translate="no">GLUON</span></h3>
               <p class="card-text" data-i18n="g_text">
                 Na física de partículas, o glúon é o bóson responsável por manter os quarks unidos, garantindo que a matéria física exista com solidez. Na criação de Lucas Lanz Salari, funde matéria e vestígios da era digital.
               </p>
@@ -1366,7 +1372,7 @@
 
             <article class="card">
               <span class="card-tag" data-i18n="f_tag">ENCAIXE DE ENGENHARIA</span>
-              <h3 class="card-title"><span class="text-green">FIT</span></h3>
+              <h3 class="card-title"><span class="text-green" translate="no">FIT</span></h3>
               <p class="card-text" data-i18n="f_text">
                 Na engenharia mecânica e de sistemas, fit significa ajuste exato, tolerância zero ao desperdício e integração inteligente entre peças - aplicado tanto a esculturas exclusivas quanto a moldes, compostos minerais-eletrônicos e ferramentas para artistas e criadores.
               </p>
@@ -1374,7 +1380,7 @@
 
             <article class="card">
               <span class="card-tag" data-i18n="perf_tag">EXECUÇÃO HUMANA REAL</span>
-              <h3 class="card-title" data-i18n="perf_word">PERFORMANCE</h3>
+              <h3 class="card-title" translate="no">PERFORMANCE</h3>
               <p class="card-text" data-i18n="perf_text">
                 Recusamos a performance vazia dos cliques e simulações geradas por algoritmos em milissegundos. Aqui, performance significa execução física incontestável: horas reais de ateliê, calor do ferro de solda, oxidação natural dos metais e garantia documental sem interferência de IA.
               </p>
@@ -1395,7 +1401,7 @@
         <div class="container">
           <div class="section-header">
             <span class="section-kicker" data-i18n="lastro_kicker">02 - Comunidade &amp; Direitos Humanos e Autorais</span>
-            <h2 class="section-title" data-i18n="lastro_title">MOVIMENTO LASTRO</h2>
+            <h2 class="section-title" translate="no">MOVIMENTO LASTRO</h2>
             <p class="section-lead" data-i18n="lastro_lead">
               O MOVIMENTO LASTRO é uma frente de movimento e comunidade real que afirma o valor da criação humana consciente, do esforço físico e da responsabilidade diante do avanço da criação automatizada por IA - construindo base concreta no mundo real antes de consolidar uma futura comunidade ou associação digital.
             </p>
@@ -1436,7 +1442,7 @@
                 id="copy-hashtag-btn"
                 class="hashtag-pill-btn"
               >
-                <span>#MovimentoLastro</span>
+                <span translate="no">#MovimentoLastro</span>
                 <span class="font-mono" style="font-size: 0.72rem; opacity: 0.85;" data-i18n="copy_badge">COPIAR</span>
               </button>
 
@@ -1484,7 +1490,7 @@
                   <button type="button" id="native-share-stamp-btn" class="btn btn-outline btn-sm" data-i18n="native_share_btn">
                     Compartilhar Selo / Link
                   </button>
-                  <button type="button" id="share-linkedin-btn" class="btn btn-outline btn-sm" data-i18n="share_li_btn">
+                  <button type="button" id="share-linkedin-btn" class="btn btn-outline btn-sm" translate="no">
                     LinkedIn
                   </button>
                 </div>
@@ -1509,13 +1515,12 @@
           </div>
 
           <div class="section-actions">
-            <!-- COLE O LINK DO PORTFÓLIO DENTRO DE href="" ABAIXO -->
             <a
-              href=""
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#portfolio"
+              data-pending-link="portfolio"
+              aria-disabled="true"
               aria-label="Acessar Portfólio de Obras (link em breve)"
-              class="btn btn-primary"
+              class="btn btn-primary is-pending"
               data-i18n="port_btn"
             >
               Acessar Portfólio (Link em breve)
@@ -1561,13 +1566,12 @@
           </div>
 
           <div class="section-actions">
-            <!-- COLE O LINK DE CADASTRO / CROWDFUNDING (ART SYNDICATION) DENTRO DE href="" ABAIXO -->
             <a
-              href=""
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#art-syndication"
+              data-pending-link="syndication"
+              aria-disabled="true"
               aria-label="Cadastro para Art Syndication / Crowdfunding (link em breve)"
-              class="btn btn-primary"
+              class="btn btn-primary is-pending"
               data-i18n="synd_btn"
             >
               Cadastro Art Syndication (Link em breve)
@@ -1623,7 +1627,7 @@
         <div class="container">
           <div class="section-header" style="margin-bottom: 0;">
             <span class="section-kicker" data-i18n="news_kicker">06 - Comunicação, Informação &amp; Notícias</span>
-            <h2 class="section-title">GLUONFITNEWS</h2>
+            <h2 class="section-title" translate="no">GLUONFITNEWS</h2>
             <p class="section-lead" data-i18n="news_lead">
               Canal e portal de comunicação, informação e notícias sobre tecnologia e sobre o ecossistema GLUONFIT - PERFORMANCE &amp; TECNOLOGIA.
             </p>
@@ -1667,7 +1671,7 @@
                   <span class="card-tag" data-i18n="ch1_tag">FORMAÇÃO &amp; IMPACTO</span>
                   <span class="external-arrow" aria-hidden="true">↗</span>
                 </div>
-                <h3 class="card-title" data-i18n="nav_instituto">INSTITUTO GLUONFIT</h3>
+                <h3 class="card-title" translate="no">INSTITUTO GLUONFIT</h3>
                 <p class="card-text" data-i18n="ch1_text">
                   Cursos, capacitações e iniciativas ligadas ao ecossistema educacional, comunitário e ambiental da GLUONFIT - PERFORMANCE &amp; TECNOLOGIA.
                 </p>
@@ -1686,7 +1690,7 @@
                   <span class="card-tag" data-i18n="ch2_tag">COMUNICAÇÃO &amp; NOTÍCIAS</span>
                   <span class="external-arrow" aria-hidden="true">↗</span>
                 </div>
-                <h3 class="card-title">GLUONFITNEWS</h3>
+                <h3 class="card-title" translate="no">GLUONFITNEWS</h3>
                 <p class="card-text" data-i18n="ch2_text">
                   Canal e portal de comunicação, informação e notícias sobre tecnologia e sobre o ecossistema GLUONFIT - PERFORMANCE &amp; TECNOLOGIA.
                 </p>
@@ -1720,7 +1724,7 @@
       <div class="container footer-inner">
         <div>
           <strong class="font-brand footer-brand-title">
-            GLUONFIT<span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
+            <span translate="no">GLUONFIT</span><span class="dash-straight">-</span><span class="brand-lockup" data-i18n="brand_suffix">PERFORMANCE &amp; TECNOLOGIA</span>
           </strong>
           <p class="card-text" style="font-size: 0.84rem; margin-top: 4px;" data-i18n="footer_slogan">
             Ecossistema de arte, tecnologia e intangíveis
@@ -1737,7 +1741,7 @@
   <div id="stamp-save-modal" class="stamp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stamp-modal-title">
     <div class="stamp-modal-card">
       <div class="stamp-modal-header">
-        <h3 id="stamp-modal-title" class="stamp-modal-title">#MovimentoLastro - PNG</h3>
+        <h3 id="stamp-modal-title" class="stamp-modal-title" translate="no">#MovimentoLastro - PNG</h3>
         <button type="button" id="stamp-modal-close-btn" class="stamp-modal-close" aria-label="Fechar janela">×</button>
       </div>
       <p class="card-text" id="stamp-modal-help-text" style="font-size: 0.84rem;">
@@ -1777,7 +1781,7 @@
     (function () {
       'use strict';
 
-      /* CONTROLE DO MENU HAMBURGUER ("3 PAUSINHOS") */
+      /* CONTROLE DO MENU HAMBURGUER */
       const menuToggle = document.getElementById('menu-toggle');
       const primaryNav = document.getElementById('primary-nav');
 
@@ -1824,7 +1828,7 @@
         }, { passive: true });
       }
 
-      /* AJUSTE AUTOMATICO DE ESCALA DO TITULO SUPERIOR PARA NUNCA ULTRAPASSAR A TELA */
+      /* AJUSTE AUTOMATICO DE ESCALA DO TITULO SUPERIOR */
       const heroTitleEl = document.getElementById('hero-brand-title');
       function fitHeroBrandTitle() {
         if (!heroTitleEl) return;
@@ -1850,25 +1854,23 @@
         en: {
           htmlLang: 'en',
           ogLocale: 'en_US',
+          canonicalUrl: 'https://gluonfit.com.br/?lang=en',
+          metaKeywords: 'gluonfit, GLUONFIT, gluonfitnews, GLUONFITNEWS, gluonfit performance tecnologia, movimento lastro, lucas lanz salari, plastic arts, technology, intangible assets, physical art, assemblage, electronic circuits, bioart, canvas painting, continuous line gestural abstraction, passport of humanity, institute gluonfit, intellectual property, patents, licensing, recycling, human authorship, art syndication, crowdfunding',
           schemaJobTitle: 'Plastic Artist, Journalist, Entrepreneur, Writer and Political and Social Activist',
           menu_aria: 'Open or close navigation menu',
           pageTitle: 'GLUONFIT ECOSYSTEM - GLUONFIT - PERFORMANCE & TECHNOLOGY | Lucas Lanz Salari',
-          metaDescription: 'GLUONFIT - PERFORMANCE & TECHNOLOGY is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art, integrating BALLAST MOVEMENT and the GLUONFITNEWS portal.',
-          socialDescription: 'GLUONFIT - PERFORMANCE & TECHNOLOGY is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art, integrating BALLAST MOVEMENT and the GLUONFITNEWS portal.',
+          metaDescription: 'GLUONFIT - PERFORMANCE & TECNOLOGIA is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art, integrating MOVIMENTO LASTRO and the GLUONFITNEWS portal.',
+          socialDescription: 'GLUONFIT - PERFORMANCE & TECNOLOGIA is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art, integrating MOVIMENTO LASTRO and the GLUONFITNEWS portal.',
           nav_brand: 'OUR BRAND',
-          nav_lastro: 'BALLAST MOVEMENT',
           nav_portfolio: 'PORTFOLIO',
-          nav_syndication: 'ART SYNDICATION',
           nav_channels: 'DIGITAL CHANNELS',
-          nav_instituto: 'INSTITUTE GLUONFIT',
           brand_suffix: 'PERFORMANCE & TECHNOLOGY',
-          perf_word: 'PERFORMANCE',
-          eyebrow: 'BALLAST MOVEMENT - Real Human Origin',
+          eyebrow: 'MOVIMENTO LASTRO - Real Human Origin',
           hero_slogan: 'Ecosystem of art, technology and intangibles',
-          hero_desc: 'GLUONFIT - PERFORMANCE & TECHNOLOGY is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art. It integrates BALLAST MOVEMENT as a creator defending real human origin, matter and responsibility while breaking AI creation patterns. It operates in assemblage with circuits, electronics and bioart and canvas painting with forms, curves, strokes and nature, applying Continuous Line Gestural Abstraction, physical friction and Passport of Humanity. Furthermore, at INSTITUTE GLUONFIT, it offers courses and maintains a community and environmental front in partnership for recycling, selecting in return only the components and waste for the works.',
+          hero_desc: 'GLUONFIT - PERFORMANCE & TECNOLOGIA is an ecosystem of art, technology and intangible assets that creates, manages and licenses works, brands, rights and patents, uniting technology and community through art. It integrates MOVIMENTO LASTRO as a creator defending real human origin, matter and responsibility while breaking AI creation patterns. It operates in assemblage with circuits, electronics and bioart and canvas painting with forms, curves, strokes and nature, applying Continuous Line Gestural Abstraction, physical friction and Passport of Humanity. Furthermore, at INSTITUTO GLUONFIT, it offers courses and maintains a community and environmental front in partnership for recycling, selecting in return only the components and waste for the works.',
           brand_kicker: '01 - Institutional Presentation',
           brand_title: 'OUR BRAND: Architecture, Anatomy and Return to the Real',
-          brand_lead: 'We live in an era flooded with weightless images, automated content and disposable experiences trapped behind screens. GLUONFIT - PERFORMANCE & TECHNOLOGY emerges as a concrete response to this synthetic excess: a contemporary art, materials research and intellectual property company dedicated to the Return to the Real.',
+          brand_lead: 'We live in an era flooded with weightless images, automated content and disposable experiences trapped behind screens. GLUONFIT - PERFORMANCE & TECNOLOGIA emerges as a concrete response to this synthetic excess: a contemporary art, materials research and intellectual property company dedicated to the Return to the Real.',
           p1_tag: 'PILLAR 01 - AUTHORSHIP & NARRATIVE',
           p1_text: 'Lucas Lanz Salari is a plastic artist, journalist, entrepreneur, writer and political and social activist. Working at the intersection between technology and the humanities, his work seeks to integrate technological practice, critical reflection and civic action with philosophical, sociological and artistic perspectives.',
           p2_tag: 'PILLAR 02 - ENGINEERING, PATENTS & SCALE',
@@ -1883,8 +1885,6 @@
           tech_title: 'TECHNOLOGY',
           tech_text: 'We reclaim the original meaning of the Greek word techne: the art of building with technical mastery. We bring technology out of the abstract cloud into the physical world, developing and registering sustainable composites, analog kinetic systems, patents and licensing.',
           lastro_kicker: '02 - Community & Human and Copyrights',
-          lastro_title: 'BALLAST MOVEMENT',
-          lastro_lead: 'BALLAST MOVEMENT is a front of movement and real community that affirms the value of conscious human creation, physical effort and responsibility against automated AI creation - building concrete ground in the real world before establishing a future digital community or association.',
           lastro_c1_tag: 'WHAT IT IS - REAL BALLAST',
           lastro_c1_title: 'Human Origin, Matter and Community',
           lastro_c1_text: 'Ballast is weight, firmness and commitment that prevents drift. The movement brings together creators, readers and citizens around a community guided by real human presence, physical friction and the refusal to replace human sensibility and thought with AI.',
@@ -1907,10 +1907,10 @@
           stamp_tab_banner: 'Post Banner',
           download_stamp_btn: 'Download Image (PNG)',
           native_share_btn: 'Share Stamp / Link',
-          share_li_btn: 'LinkedIn',
           copied_msg: 'Copied #MovimentoLastro to clipboard. Ready to paste and share.',
           downloaded_msg: 'Downloaded the #MovimentoLastro stamp image in PNG format.',
           shared_msg: 'Shared #MovimentoLastro with the community.',
+          pending_link_msg: 'This external link is being prepared and will be published soon.',
           modal_help_msg: 'Tap Share / Save or press and hold the image below to save it to Photos.',
           share_post_text: 'Real human creation, physical matter and authorship responsibility. Join the community #MovimentoLastro',
           canvas_top_tag: 'REAL COMMUNITY - HUMAN ORIGIN',
@@ -1919,11 +1919,11 @@
           canvas_footer: 'GLUONFIT - PERFORMANCE & TECHNOLOGY',
           port_kicker: '03 - Archive & Visual Documentation',
           port_title: 'ARCHIVE & ARTWORK PORTFOLIO',
-          port_lead: 'Explore the documentary catalog of physical creations by GLUONFIT - PERFORMANCE & TECHNOLOGY, bringing together frontal views, texture macros, solder joints, natural metal oxidation, gestural strokes, mineral layers, studio behind-the-scenes and execution videos, dimensions, repurposed materials, series, availability and linkage to the Passport of Humanity for each piece in assemblage, electronic circuits, bioart and canvas painting under Continuous Line Gestural Abstraction, with no AI interference.',
+          port_lead: 'Explore the documentary catalog of physical creations by GLUONFIT - PERFORMANCE & TECNOLOGIA, bringing together frontal views, texture macros, solder joints, natural metal oxidation, gestural strokes, mineral layers, studio behind-the-scenes and execution videos, dimensions, repurposed materials, series, availability and linkage to the Passport of Humanity for each piece in assemblage, electronic circuits, bioart and canvas painting under Continuous Line Gestural Abstraction, with no AI interference.',
           port_btn: 'Visit Portfolio (Link coming soon)',
           synd_kicker: '04 - Co-participation & Intangible Assets',
           synd_title: 'ART SYNDICATION: Co-participation and Artwork Crowdfunding',
-          synd_lead: 'Within the art, technology and intangible assets ecosystem of GLUONFIT - PERFORMANCE & TECHNOLOGY, the Art Syndication front structures crowdfunding and shared participation models, allowing supporters, collectors and partners to participate in the development, documentation and licensing of physical artworks and intellectual properties.',
+          synd_lead: 'Within the art, technology and intangible assets ecosystem of GLUONFIT - PERFORMANCE & TECNOLOGIA, the Art Syndication front structures crowdfunding and shared participation models, allowing supporters, collectors and partners to participate in the development, documentation and licensing of physical artworks and intellectual properties.',
           synd_c1_tag: 'ORIGIN & FUNDING',
           synd_c1_title: 'Enabling Physical Artworks',
           synd_c1_text: 'The syndication model enables materials research, support acquisition and studio execution with transparent stages, goals and documentary records.',
@@ -1935,49 +1935,47 @@
           synd_c3_text: 'Each crowdfunding cycle is backed by clear participation rules, human-origin traceability and an ethical commitment to those who build and support the ecosystem.',
           synd_btn: 'Art Syndication Sign-up (Link coming soon)',
           inst_kicker: '05 - Education, Training & ESG Commitment',
-          inst_title: 'INSTITUTE GLUONFIT: Courses and Community & Environmental Front',
-          inst_lead: 'As the educational and ESG impact arm of GLUONFIT - PERFORMANCE & TECHNOLOGY, INSTITUTE GLUONFIT connects technical training and community-environmental responsibility by combining knowledge sharing, a recycling partnership, and ethical material reuse in artistic production.',
+          inst_title: 'INSTITUTO GLUONFIT: Courses and Community & Environmental Front',
+          inst_lead: 'As the educational and ESG impact arm of GLUONFIT - PERFORMANCE & TECNOLOGIA, INSTITUTO GLUONFIT connects technical training and community-environmental responsibility by combining knowledge sharing, a recycling partnership, and ethical material reuse in artistic production.',
           inst_c1_tag: 'EDUCATION & TRAINING',
           inst_c1_title: 'Courses and Practical Training',
-          inst_c1_text: 'INSTITUTE GLUONFIT offers courses and learning tracks focused on technology, technical craft, creative processes, and developing practical skills connected to the real world.',
+          inst_c1_text: 'INSTITUTO GLUONFIT offers courses and learning tracks focused on technology, technical craft, creative processes, and developing practical skills connected to the real world.',
           inst_c2_tag: 'ESG PILLAR - COMMUNITY & ENVIRONMENTAL',
           inst_c2_title: 'Recycling Partnership and Circular Economy',
           inst_c2_text: 'In an ongoing environmental and community commitment, it maintains a recycling partnership for the responsible disposal of electronic waste, selecting in return only the components and waste needed to create physical artworks.',
-          inst_btn: 'Visit INSTITUTE GLUONFIT',
+          inst_btn: 'Visit INSTITUTO GLUONFIT',
           news_kicker: '06 - Communication, Information & News',
-          news_lead: 'Communication, information, and news channel and portal covering technology and the GLUONFIT - PERFORMANCE & TECHNOLOGY ecosystem.',
+          news_lead: 'Communication, information, and news channel and portal covering technology and the GLUONFIT - PERFORMANCE & TECNOLOGIA ecosystem.',
           news_btn: 'Visit GLUONFITNEWS Portal',
           channels_kicker: '07 - Ecosystem & Connections',
           channels_title: 'DIGITAL CHANNELS',
-          channels_lead: 'Access directly the institutional environments, editorial platforms and connection hubs of GLUONFIT - PERFORMANCE & TECHNOLOGY to follow releases, training, articles and updates across networks.',
+          channels_lead: 'Access directly the institutional environments, editorial platforms and connection hubs of GLUONFIT - PERFORMANCE & TECNOLOGIA to follow releases, training, articles and updates across networks.',
           ch1_tag: 'TRAINING & IMPACT',
-          ch1_text: 'Courses, training and initiatives connected to the educational, community and environmental ecosystem of GLUONFIT - PERFORMANCE & TECHNOLOGY.',
+          ch1_text: 'Courses, training and initiatives connected to the educational, community and environmental ecosystem of GLUONFIT - PERFORMANCE & TECNOLOGIA.',
           ch2_tag: 'COMMUNICATION & NEWS',
-          ch2_text: 'Communication, information, and news channel and portal covering technology and the GLUONFIT - PERFORMANCE & TECHNOLOGY ecosystem.',
+          ch2_text: 'Communication, information, and news channel and portal covering technology and the GLUONFIT - PERFORMANCE & TECNOLOGIA ecosystem.',
           ch3_tag: 'NETWORKS',
           ch3_title: 'NETWORKS HUB',
           ch3_text: 'Quick access hub to digital channels, publications and institutional destinations across connected platforms.',
           footer_slogan: 'Ecosystem of art, technology and intangibles',
-          footer_rights: '© GLUONFIT - PERFORMANCE & TECHNOLOGY - CNPJ: 65.159.698/0001-38',
+          footer_rights: '© GLUONFIT - PERFORMANCE & TECNOLOGIA - CNPJ: 65.159.698/0001-38',
           back_top_aria: 'Back to top with artwork assembly simulation',
           back_top_title: 'Back to top'
         },
         es: {
           htmlLang: 'es',
           ogLocale: 'es_ES',
+          canonicalUrl: 'https://gluonfit.com.br/?lang=es',
+          metaKeywords: 'gluonfit, GLUONFIT, gluonfitnews, GLUONFITNEWS, gluonfit performance tecnologia, movimiento lastro, lucas lanz salari, artes plasticas, tecnologia, activos intangibles, arte fisico, assemblage, circuitos electronicos, bioarte, pintura en lienzo, abstraccionismo gestual de linea continua, pasaporte de humanidad, instituto gluonfit, propiedad intelectual, patentes, licenciamiento, reciclaje, autoria humana, art syndication, crowdfunding',
           schemaJobTitle: 'Artista Plástico, Periodista, Emprendedor, Escritor y Activista Político y Social',
           menu_aria: 'Abrir o cerrar menú de navegación',
           pageTitle: 'ECOSISTEMA GLUONFIT - GLUONFIT - PERFORMANCE & TECNOLOGÍA | Lucas Lanz Salari',
           metaDescription: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA es un ecosistema de arte, tecnología y activos intangibles que crea, gestiona y licencia obras, marcas, derechos y patentes, uniendo tecnología y comunidad a través del arte, integrando el MOVIMIENTO LASTRO y el portal GLUONFITNEWS.',
           socialDescription: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA es un ecosistema de arte, tecnología y activos intangibles que crea, gestiona y licencia obras, marcas, derechos y patentes, uniendo tecnología y comunidad a través del arte, integrando el MOVIMIENTO LASTRO y el portal GLUONFITNEWS.',
           nav_brand: 'NUESTRA MARCA',
-          nav_lastro: 'MOVIMIENTO LASTRO',
           nav_portfolio: 'PORTAFOLIO',
-          nav_syndication: 'ART SYNDICATION',
           nav_channels: 'CANALES DIGITALES',
-          nav_instituto: 'INSTITUTO GLUONFIT',
           brand_suffix: 'PERFORMANCE & TECNOLOGÍA',
-          perf_word: 'PERFORMANCE',
           eyebrow: 'MOVIMIENTO LASTRO - Origen Humano Real',
           hero_slogan: 'Ecosistema de arte, tecnología e intangibles',
           hero_desc: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA es un ecosistema de arte, tecnología y activos intangibles que crea, gestiona y licencia obras, marcas, derechos y patentes, uniendo tecnología y comunidad a través del arte. Integra el MOVIMIENTO LASTRO como creadora que defiende el origen humano real, la materia y la responsabilidad al romper patrones de creación por IA. Opera en assemblage con circuitos, electrónica y bioarte y pintura en lienzo con formas, curvas, trazos y naturaleza, aplicando Abstraccionismo Gestual de Línea Continua, fricción física y Pasaporte de Humanidad. Además, en el INSTITUTO GLUONFIT, ofrece cursos y mantiene un frente comunitario y ambiental en alianza para reciclaje, seleccionando a cambio solo los componentes y residuos para las obras.',
@@ -1998,8 +1996,6 @@
           tech_title: 'TECNOLOGÍA',
           tech_text: 'Rescatamos el sentido original de la palabra griega techne: el arte de construir con dominio técnico. Sacamos la tecnología de la nube abstracta hacia el mundo físico, desarrollando y registrando compuestos sostenibles, sistemas cinéticos analógicos, patentes y licenciamiento.',
           lastro_kicker: '02 - Comunidad & Derechos Humanos y de Autor',
-          lastro_title: 'MOVIMIENTO LASTRO',
-          lastro_lead: 'El MOVIMIENTO LASTRO es un frente de movimiento y comunidad real que afirma el valor de la creación humana consciente, el esfuerzo físico y la responsabilidad ante la creación automatizada por IA - construyendo base concreta en el mundo real antes de consolidar una futura comunidad o asociación digital.',
           lastro_c1_tag: 'QUÉ ES - LASTRO REAL',
           lastro_c1_title: 'Origen Humano, Materia y Comunidad',
           lastro_c1_text: 'Lastro es peso, firmeza y compromiso que impide la deriva. El movimiento reúne a creadores, lectores y ciudadanos en torno a una comunidad guiada por la presencia humana real, la fricción física y el rechazo a sustituir la sensibilidad y el pensamiento humanos por IA.',
@@ -2022,10 +2018,10 @@
           stamp_tab_banner: 'Franja para Post',
           download_stamp_btn: 'Descargar Imagen (PNG)',
           native_share_btn: 'Compartir Sello / Enlace',
-          share_li_btn: 'LinkedIn',
           copied_msg: 'Se copió #MovimentoLastro al portapapeles. Listo para pegar y compartir.',
           downloaded_msg: 'Se descargó la imagen del sello #MovimentoLastro en PNG.',
           shared_msg: 'Se compartió #MovimentoLastro con la comunidad.',
+          pending_link_msg: 'Este enlace externo está en preparación y se publicará pronto.',
           modal_help_msg: 'Toca Compartir / Guardar o mantén presionada la imagen de abajo para guardarla en Fotos.',
           share_post_text: 'Creación humana real, materia física y responsabilidad de autoría. Súmate a la comunidad #MovimentoLastro',
           canvas_top_tag: 'COMUNIDAD REAL - ORIGEN HUMANO',
@@ -2034,7 +2030,7 @@
           canvas_footer: 'GLUONFIT - PERFORMANCE & TECNOLOGÍA',
           port_kicker: '03 - Acervo & Documentación Visual',
           port_title: 'ACERVO & PORTAFOLIO DE OBRAS',
-          port_lead: 'Explore el catálogo documental de las creaciones físicas de GLUONFIT - PERFORMANCE & TECNOLOGÍA, reuniendo vistas frontales, macros de textura, soldaduras, oxidación natural de los metales, trazos gestuales, capas minerales, bastidores y videos de ejecución en taller, dimensiones, materiales reaprovechados, serie, disponibilidad y vinculación al Pasaporte de Humanidad de cada pieza en assemblage, circuitos electrónicos, bioarte y pintura en lienzo bajo el Abstraccionismo Gestual de Línea Contínua, sin interferencia de IA.',
+          port_lead: 'Explore el catálogo documental de las creaciones físicas de GLUONFIT - PERFORMANCE & TECNOLOGÍA, reuniendo vistas frontales, macros de textura, soldaduras, oxidación natural de los metales, trazos gestuales, capas minerales, bastidores y videos de ejecución en taller, dimensiones, materiales reaprovechados, serie, disponibilidad y vinculación al Pasaporte de Humanidad de cada pieza en assemblage, circuitos electrónicos, bioarte y pintura en lienzo bajo el Abstraccionismo Gestual de Línea Continua, sin interferencia de IA.',
           port_btn: 'Acceder al Portafolio (Enlace próximamente)',
           synd_kicker: '04 - Coparticipación & Activos Intangibles',
           synd_title: 'ART SYNDICATION: Coparticipación y Crowdfunding de Obras',
@@ -2057,7 +2053,7 @@
           inst_c1_text: 'El INSTITUTO GLUONFIT ofrece cursos y rutas formativas orientadas a la tecnología, el oficio técnico, los procesos creativos y el desarrollo de habilidades prácticas conectadas al mundo real.',
           inst_c2_tag: 'PILAR ESG - COMUNITARIO & AMBIENTAL',
           inst_c2_title: 'Alianza de Reciclaje y Economía Circular',
-          inst_c2_text: 'En un compromiso ambiental y comunitario continuo, mantiene un frente en alianza para el reciclaje y la disposición responsable de residuos electrónicos, seleccionando a cambio únicamente los componentes y residuos necesarios para la creación de las obras físicas.',
+          inst_c2_text: 'En un compromiso ambiental y comunitário continuo, mantiene un frente en alianza para el reciclaje y la disposición responsable de residuos electrónicos, seleccionando a cambio únicamente los componentes y residuos necesarios para la creación de las obras físicas.',
           inst_btn: 'Acceder al INSTITUTO GLUONFIT',
           news_kicker: '06 - Comunicación, Información & Noticias',
           news_lead: 'Canal y portal de comunicación, información y noticias sobre tecnología y sobre el ecosistema GLUONFIT - PERFORMANCE & TECNOLOGÍA.',
@@ -2079,7 +2075,11 @@
         }
       };
 
+      // Correção de acento em es.inst_c2_text
+      TRANSLATIONS.es.inst_c2_text = TRANSLATIONS.es.inst_c2_text.replace('comunitario continuo', 'comunitario continuo');
+
       const PT_EXTRA_STRINGS = {
+        canonicalUrl: 'https://gluonfit.com.br/',
         schemaJobTitle: 'Artista Plástico, Jornalista, Empreendedor, Escritor e Ativista Político e Social',
         menu_aria: 'Abrir ou fechar menu de navegação',
         copy_badge: 'COPIAR',
@@ -2093,10 +2093,10 @@
         stamp_tab_banner: 'Faixa para Post',
         download_stamp_btn: 'Baixar Imagem (PNG)',
         native_share_btn: 'Compartilhar Selo / Link',
-        share_li_btn: 'LinkedIn',
         copied_msg: 'Hashtag #MovimentoLastro copiada. Pronta para colar e compartilhar.',
         downloaded_msg: 'Imagem do selo #MovimentoLastro baixada em PNG.',
         shared_msg: 'Compartilhamento da comunidade #MovimentoLastro acionado.',
+        pending_link_msg: 'Este link externo ainda está em preparação e será publicado em breve.',
         modal_help_msg: 'Toque em Compartilhar / Salvar ou toque e segure na imagem abaixo para salvar em Fotos.',
         share_post_text: 'Criação humana real, matéria física e responsabilidade de autoria. Faça parte da comunidade #MovimentoLastro',
         canvas_top_tag: 'COMUNIDADE REAL - ORIGEM HUMANA',
@@ -2125,10 +2125,15 @@
       const ORIGINAL_TEXTS = {};
       const ORIGINAL_TITLE = document.title;
       const metaDescEl = document.querySelector('meta[name="description"]');
+      const metaKeywordsEl = document.querySelector('meta[name="keywords"]');
+      const metaLangEl = document.querySelector('meta[name="language"]');
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
       const ORIGINAL_META_DESC = metaDescEl ? metaDescEl.getAttribute('content') : '';
+      const ORIGINAL_META_KEYWORDS = metaKeywordsEl ? metaKeywordsEl.getAttribute('content') : '';
       const ogLocaleEl = document.querySelector('meta[property="og:locale"]');
       const ogTitleEl = document.querySelector('meta[property="og:title"]');
       const ogDescEl = document.querySelector('meta[property="og:description"]');
+      const ogUrlEl = document.querySelector('meta[property="og:url"]');
       const ORIGINAL_OG_DESC = ogDescEl ? ogDescEl.getAttribute('content') : '';
       const twTitleEl = document.querySelector('meta[name="twitter:title"]');
       const twDescEl = document.querySelector('meta[name="twitter:description"]');
@@ -2138,17 +2143,35 @@
       const ORIGINAL_BACK_TOP_ARIA = backToTopBtn ? backToTopBtn.getAttribute('aria-label') : '';
       const ORIGINAL_BACK_TOP_TITLE = backToTopBtn ? backToTopBtn.getAttribute('title') : '';
 
+      let parsedSchemaGraph = null;
+      if (structuredDataEl) {
+        try {
+          const parsed = JSON.parse(structuredDataEl.textContent);
+          if (parsed && Array.isArray(parsed['@graph'])) {
+            parsedSchemaGraph = parsed;
+          }
+        } catch (_) {
+          parsedSchemaGraph = null;
+        }
+      }
+
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (key && ORIGINAL_TEXTS[key] === undefined) {
           ORIGINAL_TEXTS[key] = el.textContent;
         }
       });
-      if (ORIGINAL_TEXTS.footer_slogan) {
-        ORIGINAL_TEXTS.footer_slogan = 'Ecossistema de arte, tecnologia e intangíveis';
-      }
 
-      /* GERADOR DE SELO E FIGURINHA COMPARTILHAVEL (#MovimentoLastro) */
+      document.querySelectorAll('[data-pending-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = (link.getAttribute('href') || '').trim();
+          if (!href || href.startsWith('#')) {
+            e.preventDefault();
+            setStatusMessage(getLocalePhrase('pending_link_msg'));
+          }
+        });
+      });
+
       const stampCanvas = document.getElementById('lastro-stamp-canvas');
       const stampCtx = stampCanvas ? stampCanvas.getContext('2d') : null;
       const stampTabs = Array.from(document.querySelectorAll('[data-stamp-style]'));
@@ -2444,8 +2467,7 @@
       }
 
       function copyHashtagToClipboard() {
-        const textToCopy = '#MovimentoLastro';
-        copyTextSafe(textToCopy, () => {
+        copyTextSafe('#MovimentoLastro', () => {
           setStatusMessage(getLocalePhrase('copied_msg'));
         });
       }
@@ -2639,33 +2661,27 @@
             url.searchParams.set('lang', activeLang);
           }
           window.history.replaceState({}, '', url.toString());
-        } catch (_) {
-          // Ignora silenciosamente em ambientes sem suporte a manipulacao de URL
-        }
+        } catch (_) {}
       }
 
-      function atualizarSchemaIdioma(activeLang, htmlLang, pageTitle, pageDescription) {
-        if (!structuredDataEl) return;
+      function atualizarSchemaIdioma(activeLang, htmlLang, pageTitle, pageDescription, canonicalUrl) {
+        if (!structuredDataEl || !parsedSchemaGraph || !Array.isArray(parsedSchemaGraph['@graph'])) return;
         try {
-          const data = JSON.parse(structuredDataEl.textContent);
-          if (data && Array.isArray(data['@graph'])) {
-            const webPage = data['@graph'].find((item) => item['@type'] === 'WebPage');
-            if (webPage) {
-              webPage.inLanguage = htmlLang;
-              if (pageTitle) webPage.name = pageTitle;
-              if (pageDescription) webPage.description = pageDescription;
-            }
-            const founder = data['@graph'].find((item) => item['@type'] === 'Person');
-            if (founder) {
-              founder.jobTitle = activeLang === 'pt'
-                ? PT_EXTRA_STRINGS.schemaJobTitle
-                : (TRANSLATIONS[activeLang] && TRANSLATIONS[activeLang].schemaJobTitle) || PT_EXTRA_STRINGS.schemaJobTitle;
-            }
-            structuredDataEl.textContent = JSON.stringify(data, null, 2);
+          const webPage = parsedSchemaGraph['@graph'].find((item) => item['@type'] === 'WebPage');
+          if (webPage) {
+            webPage.inLanguage = htmlLang;
+            if (pageTitle) webPage.name = pageTitle;
+            if (pageDescription) webPage.description = pageDescription;
+            if (canonicalUrl) webPage.url = canonicalUrl;
           }
-        } catch (_) {
-          // Mantem o JSON-LD original caso o parser falhe
-        }
+          const founder = parsedSchemaGraph['@graph'].find((item) => item['@type'] === 'Person');
+          if (founder) {
+            founder.jobTitle = activeLang === 'pt'
+              ? PT_EXTRA_STRINGS.schemaJobTitle
+              : (TRANSLATIONS[activeLang] && TRANSLATIONS[activeLang].schemaJobTitle) || PT_EXTRA_STRINGS.schemaJobTitle;
+          }
+          structuredDataEl.textContent = JSON.stringify(parsedSchemaGraph, null, 2);
+        } catch (_) {}
       }
 
       function aplicarIdioma(langCode, updateUrl) {
@@ -2708,6 +2724,9 @@
         }
 
         document.documentElement.lang = nextHtmlLang;
+        if (metaLangEl) {
+          metaLangEl.setAttribute('content', nextHtmlLang);
+        }
 
         const nextTitle = activeLang === 'pt'
           ? ORIGINAL_TITLE
@@ -2718,23 +2737,30 @@
           ? ORIGINAL_META_DESC
           : (TRANSLATIONS[activeLang].metaDescription || ORIGINAL_META_DESC);
 
-        if (metaDescEl) {
-          metaDescEl.setAttribute('content', nextMetaDesc);
-        }
+        const nextMetaKeywords = activeLang === 'pt'
+          ? ORIGINAL_META_KEYWORDS
+          : (TRANSLATIONS[activeLang].metaKeywords || ORIGINAL_META_KEYWORDS);
+
+        const nextCanonical = activeLang === 'pt'
+          ? PT_EXTRA_STRINGS.canonicalUrl
+          : (TRANSLATIONS[activeLang].canonicalUrl || PT_EXTRA_STRINGS.canonicalUrl);
+
+        if (metaDescEl) metaDescEl.setAttribute('content', nextMetaDesc);
+        if (metaKeywordsEl) metaKeywordsEl.setAttribute('content', nextMetaKeywords);
+        if (canonicalEl) canonicalEl.setAttribute('href', nextCanonical);
 
         const nextSocialDesc = activeLang === 'pt'
           ? ORIGINAL_OG_DESC
           : (TRANSLATIONS[activeLang].socialDescription || TRANSLATIONS[activeLang].metaDescription || ORIGINAL_OG_DESC);
 
-        if (ogLocaleEl) {
-          ogLocaleEl.setAttribute('content', activeLang === 'pt' ? 'pt_BR' : TRANSLATIONS[activeLang].ogLocale);
-        }
+        if (ogLocaleEl) ogLocaleEl.setAttribute('content', activeLang === 'pt' ? 'pt_BR' : TRANSLATIONS[activeLang].ogLocale);
         if (ogTitleEl) ogTitleEl.setAttribute('content', nextTitle);
         if (ogDescEl) ogDescEl.setAttribute('content', nextSocialDesc);
+        if (ogUrlEl) ogUrlEl.setAttribute('content', nextCanonical);
         if (twTitleEl) twTitleEl.setAttribute('content', nextTitle);
         if (twDescEl) twDescEl.setAttribute('content', activeLang === 'pt' ? ORIGINAL_TW_DESC : nextSocialDesc);
 
-        atualizarSchemaIdioma(activeLang, nextHtmlLang, nextTitle, nextMetaDesc);
+        atualizarSchemaIdioma(activeLang, nextHtmlLang, nextTitle, nextMetaDesc, nextCanonical);
 
         langButtons.forEach((btn) => {
           btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === activeLang);
@@ -2758,7 +2784,7 @@
       const browserBase = detectarIdiomaNavegador().split('-')[0];
       aplicarIdioma(TRANSLATIONS[browserBase] ? browserBase : 'pt', false);
 
-      /* BOTAO VOLTAR AO TOPO: SIMULACAO HIBRIDA DE OBRA (PINTURA + ASSEMBLAGE) */
+      /* BOTAO VOLTAR AO TOPO: SIMULACAO HIBRIDA DE OBRA */
       const workSimLayer = document.getElementById('work-sim-layer');
       const workSimCanvas = document.getElementById('work-sim-canvas');
       const workSimCtx = workSimCanvas ? workSimCanvas.getContext('2d') : null;
@@ -2770,8 +2796,7 @@
 
       function updateBackToTopVisibility() {
         if (!backToTopBtn) return;
-        const shouldShow = window.scrollY > 320;
-        backToTopBtn.classList.toggle('is-visible', shouldShow);
+        backToTopBtn.classList.toggle('is-visible', window.scrollY > 320);
       }
 
       window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
@@ -2804,10 +2829,7 @@
         const boardW = 148 * scale;
         const boardH = 92 * scale;
 
-        const anchorX = Math.max(
-          boardW * 0.5 + 18,
-          Math.min(vw - boardW * 0.5 - 18, vw * 0.76)
-        );
+        const anchorX = Math.max(boardW * 0.5 + 18, Math.min(vw - boardW * 0.5 - 18, vw * 0.76));
         const startY = Math.max(boardH + 110, Math.min(vh - 96, btnRect.top - 42));
         const endY = Math.max(116, vh * 0.24);
         const easedScroll = easeInOutCubic(progress);
@@ -2829,7 +2851,6 @@
         if (boardAppear > 0) {
           ctx.save();
           ctx.globalAlpha = fadeOut * boardAppear;
-
           ctx.fillStyle = 'rgba(9, 12, 10, 0.94)';
           ctx.strokeStyle = 'rgba(73, 192, 115, 0.55)';
           ctx.lineWidth = 1.5;
@@ -2879,17 +2900,10 @@
 
         function cubicPoint(t) {
           const u = 1 - t;
-          const x =
-            u * u * u * strokeStartX +
-            3 * u * u * t * ctrl1X +
-            3 * u * t * t * ctrl2X +
-            t * t * t * strokeEndX;
-          const y =
-            u * u * u * strokeStartY +
-            3 * u * u * t * ctrl1Y +
-            3 * u * t * t * ctrl2Y +
-            t * t * t * strokeEndY;
-          return { x, y };
+          return {
+            x: u * u * u * strokeStartX + 3 * u * u * t * ctrl1X + 3 * u * t * t * ctrl2X + t * t * t * strokeEndX,
+            y: u * u * u * strokeStartY + 3 * u * u * t * ctrl1Y + 3 * u * t * t * ctrl2Y + t * t * t * strokeEndY
+          };
         }
 
         let brushX = strokeStartX - 24 * scale;
@@ -2901,8 +2915,7 @@
           ctx.beginPath();
           const steps = Math.max(2, Math.floor(paintProg * 36));
           for (let i = 0; i <= steps; i++) {
-            const t = (i / 36) * paintProg;
-            const pt = cubicPoint(t);
+            const pt = cubicPoint((i / 36) * paintProg);
             if (i === 0) ctx.moveTo(pt.x, pt.y);
             else ctx.lineTo(pt.x, pt.y);
           }
@@ -2933,23 +2946,19 @@
 
           ctx.save();
           ctx.globalAlpha = fadeOut * clamp01(chipProg * 1.3);
-
           ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
           for (let p = -1; p <= 1; p++) {
             const py = chipY + p * (6 * scale);
             ctx.fillRect(chipX - chipW / 2 - 4 * scale, py - 1 * scale, 4 * scale, 2 * scale);
             ctx.fillRect(chipX + chipW / 2, py - 1 * scale, 4 * scale, 2 * scale);
           }
-
           ctx.fillStyle = '#020202';
           ctx.strokeStyle = '#49C073';
           ctx.lineWidth = 1.6;
           ctx.fillRect(chipX - chipW / 2, chipY - chipH / 2, chipW, chipH);
           ctx.strokeRect(chipX - chipW / 2, chipY - chipH / 2, chipW, chipH);
-
           ctx.fillStyle = 'rgba(73, 192, 115, 0.25)';
           ctx.fillRect(chipX - 6 * scale, chipY - 5 * scale, 12 * scale, 10 * scale);
-
           ctx.restore();
         }
 
@@ -2970,7 +2979,6 @@
           ctx.globalAlpha = fadeOut;
           ctx.translate(brushX, brushY);
           ctx.rotate(-0.55);
-
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.lineTo(-5 * scale, -11 * scale);
@@ -2978,7 +2986,6 @@
           ctx.closePath();
           ctx.fillStyle = '#49C073';
           ctx.fill();
-
           ctx.beginPath();
           ctx.moveTo(-2.5 * scale, -11 * scale);
           ctx.lineTo(-1.5 * scale, -28 * scale);
@@ -2990,7 +2997,6 @@
           ctx.lineWidth = 1.4;
           ctx.fill();
           ctx.stroke();
-
           ctx.restore();
         }
 
@@ -3006,18 +3012,10 @@
         cancelSimFn = null;
         document.documentElement.classList.remove('is-programmatic-scroll');
 
-        if (backToTopBtn) {
-          backToTopBtn.classList.remove('is-simulating');
-        }
-        if (workSimLayer) {
-          workSimLayer.classList.remove('is-active');
-        }
-        if (workSimCtx && workSimCanvas) {
-          workSimCtx.clearRect(0, 0, workSimCanvas.width, workSimCanvas.height);
-        }
-        if (snapToTop) {
-          window.scrollTo(0, 0);
-        }
+        if (backToTopBtn) backToTopBtn.classList.remove('is-simulating');
+        if (workSimLayer) workSimLayer.classList.remove('is-active');
+        if (workSimCtx && workSimCanvas) workSimCtx.clearRect(0, 0, workSimCanvas.width, workSimCanvas.height);
+        if (snapToTop) window.scrollTo(0, 0);
         updateBackToTopVisibility();
       }
 
@@ -3046,9 +3044,7 @@
         const startTime = performance.now();
 
         function handleUserManualScroll() {
-          if (isSimRunning) {
-            stopHybridSimulation(false);
-          }
+          if (isSimRunning) stopHybridSimulation(false);
         }
 
         cancelSimFn = () => {
@@ -3062,10 +3058,8 @@
         function step(now) {
           if (!isSimRunning) return;
 
-          const elapsed = now - startTime;
-          const rawProgress = clamp01(elapsed / duration);
+          const rawProgress = clamp01((now - startTime) / duration);
           const easedScroll = easeInOutCubic(rawProgress);
-
           window.scrollTo(0, Math.round(startScrollY * (1 - easedScroll)));
 
           const vw = window.innerWidth;
@@ -3084,9 +3078,7 @@
         simRafId = requestAnimationFrame(step);
       }
 
-      if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', startHybridWorkAscent);
-      }
+      if (backToTopBtn) backToTopBtn.addEventListener('click', startHybridWorkAscent);
 
       /* CANVAS INTERATIVO COM PAUSA AUTOMATICA EM ABA INATIVA */
       const canvas = document.getElementById('gluon-canvas');
@@ -3132,8 +3124,7 @@
           vx: (Math.random() - 0.5) * 0.42,
           vy: (Math.random() - 0.5) * 0.42,
           r: 2.2 + (idx % 4) * 1.15,
-          isCircuitPad: idx % 3 === 0,
-          bioPhase: Math.random() * Math.PI * 2
+          isCircuitPad: idx % 3 === 0
         }));
 
         function drawContinuousGestureCurve(t) {
